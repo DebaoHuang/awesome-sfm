@@ -8,7 +8,7 @@ authors:
 - given-names: Rongjun
   family-names: Qin
   orcid: https://orcid.org/0000-0002-5896-1379
-url: https://github.com/DebaoHuang/awesome-sfm
+url: https://github.com/GDAOSU/awesome-sfm
 preferred-citation:
   type: article
   title: 'Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective'
