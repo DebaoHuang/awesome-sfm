@@ -11,7 +11,7 @@
 
 <a name="citation"></a>
 <p align="center">
-  <strong>Cite this review</strong> &nbsp;·&nbsp; <a href="citation/sfm-review.bib?raw=1">BibTeX</a> &nbsp;·&nbsp; <a href="citation/sfm-review.ris?raw=1">RIS (EndNote and Zotero)</a>
+  <strong>Cite this review</strong> &nbsp;·&nbsp; <a href="citation/sfm-review.bib?raw=1">BibTeX</a> &nbsp;·&nbsp; <a href="citation/sfm-review.ris?raw=1" title="EndNote and Zotero">RIS</a>
 </p>
 
 <details>
@@ -33,21 +33,32 @@
 
 ![Figure 1. Annual publication counts and milestones in structure from motion from 1977 to March 2026.](assets/figure-1-sfm-history.png)
 
-*Figure 1. SfM publications and milestones. The Web of Science topic search for “structure-from-motion” includes applications and methods. The 2026 count covers January through March only.*
+*Figure 1. SfM publications and milestones. The Web of Science topic search for “structure-from-motion” includes applications and methods. The 2026 count covers January through March only.* [Full-size figure](assets/figure-1-sfm-history.png?raw=1)
 
 ## Contents
 
-228 references · [Suggest a paper](#contributing) · [Cite this review](#citation)
+228 references · [Suggest a paper](#contributing) · [Cite](#citation)
 
-| Section | Topics and resources |
-| :--- | :--- |
-| [1. Foundations and surveys](#1-foundations-and-surveys) | [Geometry](#origins-and-geometric-foundations) · [Large-scale reconstruction](#large-scale-reconstruction) · [Surveys](#sfm-slam-and-reconstruction-surveys) |
-| [2. Classical SfM](#2-classical-sfm) | [Matching](#21-feature-detection-and-matching) · [Calibration](#22-camera-calibration) · [Bundle adjustment](#bundle-adjustment-and-optimization) · [Pipelines](#open-source-pipelines) · [Georeferencing](#24-georeferencing) |
-| [3. Learning in classical SfM](#3-learning-in-classical-sfm) | [Features](#31-learned-feature-detection-and-matching) · [Pose estimation](#32-pose-estimation) · [Hybrid methods](#33-hybrid-sfm-and-learned-priors) |
-| [4. End-to-end and feed-forward SfM](#4-end-to-end-and-feed-forward-sfm) | [Differentiable SfM](#41-end-to-end-differentiable-sfm) · [DUSt3R](#421-the-dust3r-family) · [VGGT](#422-the-vggt-family-and-related-models) · [SLAM](#dynamic-scenes-and-slam) |
-| [5. Benchmarks and evaluation](#5-benchmarks-and-evaluation) | [Aerial and UAV datasets](#photogrammetric-and-uav-benchmarks) · [Computer vision datasets](#computer-vision-benchmarks) · [Accuracy](#accuracy-assessment-and-aerial-reconstruction) |
-| [6. Photogrammetric practice](#6-photogrammetric-practice) | [Matching](#feature-matching-across-viewpoints) · [Sensors](#applications-and-sensor-integration) · [Applications](#reconstruction-and-downstream-applications) |
-| [7. Future research directions](#7-future-research-directions) | [Resolution](#high-resolution-bundle-adjustment) · [Uncertainty](#uncertainty-quantification) · [Flight altitude](#evaluation-across-flight-altitudes) |
+**[1. Foundations and surveys](#1-foundations-and-surveys)**<br>
+[Geometry](#origins-and-geometric-foundations) · [Large-scale reconstruction](#large-scale-reconstruction) · [Surveys](#sfm-slam-and-reconstruction-surveys)
+
+**[2. Classical SfM](#2-classical-sfm)**<br>
+[Matching](#21-feature-detection-and-matching) · [Calibration](#22-camera-calibration) · [Bundle adjustment](#bundle-adjustment-and-optimization) · [Pipelines](#open-source-pipelines) · [Georeferencing](#24-georeferencing)
+
+**[3. Learning in classical SfM](#3-learning-in-classical-sfm)**<br>
+[Features](#31-learned-feature-detection-and-matching) · [Pose estimation](#32-pose-estimation) · [Hybrid methods](#33-hybrid-sfm-and-learned-priors)
+
+**[4. End-to-end and feed-forward SfM](#4-end-to-end-and-feed-forward-sfm)**<br>
+[Differentiable SfM](#41-end-to-end-differentiable-sfm) · [DUSt3R](#421-the-dust3r-family) · [VGGT](#422-the-vggt-family-and-related-models) · [SLAM](#dynamic-scenes-and-slam)
+
+**[5. Benchmarks and evaluation](#5-benchmarks-and-evaluation)**<br>
+[Aerial and UAV datasets](#photogrammetric-and-uav-benchmarks) · [Computer vision datasets](#computer-vision-benchmarks) · [Accuracy](#accuracy-assessment-and-aerial-reconstruction)
+
+**[6. Photogrammetric practice](#6-photogrammetric-practice)**<br>
+[Matching](#feature-matching-across-viewpoints) · [Sensors](#applications-and-sensor-integration) · [Applications](#reconstruction-and-downstream-applications)
+
+**[7. Future research directions](#7-future-research-directions)**<br>
+[Scalability](#high-resolution-processing-and-scalability) · [Calibration](#camera-calibration-and-distortion-modeling) · [Georeferencing](#georeferencing-and-navigation-sensor-integration) · [Uncertainty](#uncertainty-quantification) · [Training data](#training-data-diversity) · [Evaluation](#evaluation-infrastructure)
 
 ## 1. Foundations and surveys
 
@@ -259,14 +270,18 @@
 
 #### Open-source pipelines
 
-| Pipeline and reference | Resources |
-| :--- | :--- |
-| **AliceVision Meshroom**: An Open-Source 3D Reconstruction Pipeline<br>Griwodz et al. (2021). *ACM MMSys*. | [Project](https://meshroom.org/) · [Code](https://github.com/alicevision/Meshroom) · [DOI](https://doi.org/10.1145/3458305.3478443) |
-| **COLMAP**: Structure-from-Motion Revisited<br>Schönberger & Frahm (2016). *CVPR*. | [Project](https://colmap.github.io/) · [Code](https://github.com/colmap/colmap) · [Data](https://colmap.github.io/datasets.html) · [DOI](https://doi.org/10.1109/cvpr.2016.445) |
-| **OpenMVG**: Open Multiple View Geometry<br>Moulon et al. (2017). *RRPR*. | [Code](https://github.com/openMVG/openMVG) · [Docs](https://openmvg.readthedocs.io/en/latest/) · [DOI](https://doi.org/10.1007/978-3-319-56414-2_5) |
-| **ODM**: A Command Line Toolkit to Generate Maps, Point Clouds, 3D Models and DEMs from Drone, Balloon or Kite Images<br>OpenDroneMap contributors | [Project](https://opendronemap.org) · [Code](https://github.com/OpenDroneMap/ODM) · [Docs](https://docs.opendronemap.org/) · [DOI](https://doi.org/10.5281/zenodo.3940598) |
-| **OpenSfM**: An Open Source Structure from Motion Library<br>Mapillary | [Code](https://github.com/OpenSfM/OpenSfM) · [Mapillary archive](https://github.com/mapillary/OpenSfM) · [Docs](https://opensfm.org/docs/) |
-| **MicMac**: A Free, Open-Source Solution for Photogrammetry<br>Rupnik et al. (2017). *Open Geospatial Data, Software and Standards*. | [Code](https://github.com/micmacIGN/micmac) · [Docs](https://github.com/micmacIGN/Documentation) · [DOI](https://doi.org/10.1186/s40965-017-0027-2) |
+- **AliceVision Meshroom**: An Open-Source 3D Reconstruction Pipeline<br>
+  Griwodz et al. (2021). *ACM MMSys*. · [Project](https://meshroom.org/) · [Code](https://github.com/alicevision/Meshroom) · [DOI](https://doi.org/10.1145/3458305.3478443)
+- **COLMAP**: Structure-from-Motion Revisited<br>
+  Schönberger & Frahm (2016). *CVPR*. · [Project](https://colmap.github.io/) · [Code](https://github.com/colmap/colmap) · [Data](https://colmap.github.io/datasets.html) · [DOI](https://doi.org/10.1109/cvpr.2016.445)
+- **OpenMVG**: Open Multiple View Geometry<br>
+  Moulon et al. (2017). *RRPR*. · [Code](https://github.com/openMVG/openMVG) · [Docs](https://openmvg.readthedocs.io/en/latest/) · [DOI](https://doi.org/10.1007/978-3-319-56414-2_5)
+- **ODM**: A Command Line Toolkit to Generate Maps, Point Clouds, 3D Models and DEMs from Drone, Balloon or Kite Images<br>
+  OpenDroneMap contributors · [Project](https://opendronemap.org) · [Code](https://github.com/OpenDroneMap/ODM) · [Docs](https://docs.opendronemap.org/) · [DOI](https://doi.org/10.5281/zenodo.3940598)
+- **OpenSfM**: An Open Source Structure from Motion Library<br>
+  Mapillary · [Code](https://github.com/OpenSfM/OpenSfM) · [Mapillary archive](https://github.com/mapillary/OpenSfM) · [Docs](https://opensfm.org/docs/)
+- **MicMac**: A Free, Open-Source Solution for Photogrammetry<br>
+  Rupnik et al. (2017). *Open Geospatial Data, Software and Standards*. · [Code](https://github.com/micmacIGN/micmac) · [Docs](https://github.com/micmacIGN/Documentation) · [DOI](https://doi.org/10.1186/s40965-017-0027-2)
 
 #### Photogrammetric software and manuals
 
@@ -461,11 +476,11 @@
 
 #### 4.2.1 The DUSt3R family
 
-- **DUSt3R: Geometric 3D Vision Made Easy**<br>
+- <a name="dust3r"></a>**DUSt3R: Geometric 3D Vision Made Easy**<br>
   Wang et al. (2024). *CVPR* · [DOI](https://doi.org/10.1109/cvpr52733.2024.01956) · [Code](https://github.com/naver/dust3r) · [Training data](https://github.com/naver/dust3r#datasets)
-- **MASt3R** · Grounding Image Matching in 3D with MASt3R<br>
+- <a name="mast3r"></a>**MASt3R** · Grounding Image Matching in 3D with MASt3R<br>
   Leroy et al. (2024). *ECCV* · [DOI](https://doi.org/10.1007/978-3-031-73220-1_5) · [Code](https://github.com/naver/mast3r) · [Demo](https://huggingface.co/spaces/naver/MASt3R)
-- **MASt3R-SfM: A Fully-Integrated Solution for Unconstrained Structure-from-Motion**<br>
+- <a name="mast3r-sfm"></a>**MASt3R-SfM: A Fully-Integrated Solution for Unconstrained Structure-from-Motion**<br>
   Duisterhof et al. (2025). *3DV* · [DOI](https://doi.org/10.1109/3dv66043.2025.00008) · [arXiv](https://arxiv.org/abs/2409.19152) · [Code](https://github.com/naver/mast3r#mast3r-sfm)
 - **Light3R-SfM: Towards Feed-Forward Structure-from-Motion**<br>
   Elflein et al. (2025). *CVPR* · [DOI](https://doi.org/10.1109/cvpr52734.2025.01563) · [arXiv](https://arxiv.org/abs/2501.14914) · [Project](https://selflein.github.io/Light3R/)
@@ -479,7 +494,7 @@
   Yang et al. (2025). *CVPR* · [DOI](https://doi.org/10.1109/CVPR52734.2025.02042) · [arXiv](https://arxiv.org/abs/2501.13928) · [Project](https://fast3r-3d.github.io/) · [Code](https://github.com/facebookresearch/fast3r) · [Weights](https://huggingface.co/jedyang97/Fast3R_ViT_Large_512/)
 - **MV-DUSt3R+: Single-Stage Scene Reconstruction from Sparse Views in 2 Seconds**<br>
   Tang et al. (2025). *CVPR* · [DOI](https://doi.org/10.1109/cvpr52734.2025.00498) · [arXiv](https://arxiv.org/abs/2412.06974) · [Project](https://mv-dust3rp.github.io/) · [Code](https://github.com/facebookresearch/mvdust3r)
-- **Pow3R: Empowering Unconstrained 3D Reconstruction with Camera and Scene Priors**<br>
+- <a name="pow3r"></a>**Pow3R: Empowering Unconstrained 3D Reconstruction with Camera and Scene Priors**<br>
   Jang et al. (2025). *CVPR* · [DOI](https://doi.org/10.1109/cvpr52734.2025.00108) · [arXiv](https://arxiv.org/abs/2503.17316) · [Code](https://github.com/naver/pow3r)
 
 #### 4.2.2 The VGGT family and related models
@@ -488,17 +503,17 @@
   Wang et al. (2025). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2503.11651) · [arXiv v1](https://arxiv.org/abs/2503.11651v1) · [Project](https://vgg-t.github.io/) · [Code](https://github.com/facebookresearch/vggt) · [Models](https://huggingface.co/facebook/VGGT-1B)
 - **VGGT-Ω**<br>
   Wang et al. (2026). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2605.15195) · [arXiv](https://arxiv.org/abs/2605.15195) · [Project](https://vggt-omega.github.io/) · [Code](https://github.com/facebookresearch/vggt-omega) · [Models](https://huggingface.co/facebook/VGGT-Omega) · [Demo](https://huggingface.co/spaces/facebook/vggt-omega)
-- **VGG-T³: Offline Feed-Forward 3D Reconstruction at Scale**<br>
+- <a name="vgg-ttt"></a>**VGG-T³: Offline Feed-Forward 3D Reconstruction at Scale**<br>
   Elflein et al. (2026). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2602.23361) · [arXiv v1](https://arxiv.org/abs/2602.23361v1) · [Project](https://research.nvidia.com/labs/dvl/projects/vgg-ttt/) · [Code](https://github.com/nv-dvl/vgg-ttt) · [Models](https://huggingface.co/nvidia/vgg-ttt)
-- **FastVGGT: Training-Free Acceleration of Visual Geometry Transformer**<br>
+- <a name="fastvggt"></a>**FastVGGT: Training-Free Acceleration of Visual Geometry Transformer**<br>
   Shen et al. (2025). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2509.02560) · [arXiv](https://arxiv.org/abs/2509.02560) · [Project](https://mystorm16.github.io/fastvggt/) · [Code](https://github.com/mystorm16/FastVGGT)
-- **Faster VGGT with Block-Sparse Global Attention**<br>
+- <a name="faster-vggt"></a>**Faster VGGT with Block-Sparse Global Attention**<br>
   Wang et al. (2025). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2509.07120) · [arXiv v1](https://arxiv.org/abs/2509.07120v1) · [Project](https://brianwang00001.github.io/sparse-vggt/) · [Code](https://github.com/brianwang00001/sparse-vggt)
-- **VGGT-Long: Chunk It, Loop It, Align It – Pushing VGGT’s Limits on Kilometer-Scale Long RGB Sequences**<br>
+- <a name="vggt-long"></a>**VGGT-Long: Chunk It, Loop It, Align It – Pushing VGGT’s Limits on Kilometer-Scale Long RGB Sequences**<br>
   Deng et al. (2025). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2507.16443) · [arXiv](https://arxiv.org/abs/2507.16443) · [Code](https://github.com/DengKaiCQ/VGGT-Long)
 - **π³: Permutation-Equivariant Visual Geometry Learning**<br>
   Wang et al. (2026). *ICLR* · [Paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/11a09e0aaa74867c6b0719c639fc09f8-Abstract-Conference.html) · [Project](https://yyfz.github.io/pi3/) · [Code](https://github.com/yyfz/Pi3)
-- **MapAnything: Universal Feed-Forward Metric 3D Reconstruction**<br>
+- <a name="mapanything"></a>**MapAnything: Universal Feed-Forward Metric 3D Reconstruction**<br>
   Keetha et al. (2026). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2509.13414) · [arXiv v3](https://arxiv.org/abs/2509.13414v3) · [Project](https://map-anything.github.io/) · [Code](https://github.com/facebookresearch/map-anything) · [Data preparation](https://github.com/facebookresearch/map-anything#data-processing-for-training--benchmarking) · [Demo](https://huggingface.co/spaces/facebook/map-anything)
 - **AMB3R: Accurate Feed-Forward Metric-Scale 3D Reconstruction with Backend**<br>
   Wang & Agapito (2025b). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2511.20343) · [arXiv](https://arxiv.org/abs/2511.20343) · [Project](https://hengyiwang.github.io/projects/amber) · [Code](https://github.com/HengyiWang/amb3r)
@@ -518,9 +533,9 @@
 
 ### Photogrammetric and UAV benchmarks
 
-- **UseGeo – A UAV-Based Multi-Sensor Dataset for Geospatial Research**<br>
+- <a name="usegeo"></a>**UseGeo – A UAV-Based Multi-Sensor Dataset for Geospatial Research**<br>
   Nex et al. (2024). *ISPRS Open J. Photogramm. Remote Sens.* · [DOI](https://doi.org/10.1016/j.ophoto.2024.100070) · [Project](https://usegeo.fbk.eu/) · [Data](https://usegeo.fbk.eu/data) · [Data index](https://github.com/3DOM-FBK/UseGeo)
-- **ISPRS Multi-Platform** · ISPRS Benchmark for Multi-Platform Photogrammetry<br>
+- <a name="isprs-multi-platform"></a>**ISPRS Multi-Platform** · ISPRS Benchmark for Multi-Platform Photogrammetry<br>
   Nex et al. (2015). *ISPRS Annals* · [DOI](https://doi.org/10.5194/isprsannals-ii-3-w4-135-2015) · [Project](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/default.aspx) · [Orientation data](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/download-data-io.aspx) · [Dense matching data](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/download-data-dim.aspx)
 - **ISPRS/EuroSDR** · Benchmarking High Density Image Matching for Oblique Airborne Imagery<br>
   Cavegn et al. (2014). *ISPRS Archives* · [DOI](https://doi.org/10.5194/isprsarchives-XL-3-45-2014) · [Project](https://ifpwww.ifp.uni-stuttgart.de/ISPRS-EuroSDR/ImageMatching/default.aspx)
@@ -573,7 +588,7 @@
 
 - **ASPRS Positional Accuracy Standards for Digital Geospatial Data, Edition 2, Version 2**<br>
   ASPRS (2024). *ASPRS* · [DOI](https://doi.org/10.14358/ASPRS.PAS.2024)
-- **An Evaluation of DUSt3R/MASt3R/VGGT 3D Reconstruction on Photogrammetric Aerial Blocks**<br>
+- <a name="aerial-block-evaluation"></a>**An Evaluation of DUSt3R/MASt3R/VGGT 3D Reconstruction on Photogrammetric Aerial Blocks**<br>
   Wu et al. (2025). *Geo-spatial Information Science* · [DOI](https://doi.org/10.1080/10095020.2025.2597491) · [Data](https://usegeo.fbk.eu/data)
 - **Surveys on Feed-Forward 3R Methods for High-Resolution Photogrammetric Images via Image Divide-and-Conquer Strategy**<br>
   Shen et al. (2025). *ISPRS Archives* · [DOI](https://doi.org/10.5194/isprs-archives-XLVIII-1-W5-2025-109-2025)
@@ -597,9 +612,9 @@
 
 ### Applications and sensor integration
 
-- **Real-Time Visual–Inertial Indoor 3D Reconstruction with Inertial Token Injection and Topology-Guided Elastic Correction for Artifact Suppression**<br>
+- <a name="inertial-token"></a>**Real-Time Visual–Inertial Indoor 3D Reconstruction with Inertial Token Injection and Topology-Guided Elastic Correction for Artifact Suppression**<br>
   Zhao et al. (2026). *Geo-spatial Information Science* · [DOI](https://doi.org/10.1080/10095020.2026.2740400)
-- **MASt3R-Fusion: Integrating Feed-Forward Visual Model with IMU, GNSS for High-Functionality SLAM**<br>
+- <a name="mast3r-fusion"></a>**MASt3R-Fusion: Integrating Feed-Forward Visual Model with IMU, GNSS for High-Functionality SLAM**<br>
   Zhou et al. (2026). *ISPRS J. Photogramm. Remote Sens.* · [DOI](https://doi.org/10.1016/j.isprsjprs.2026.06.022) · [Code](https://github.com/GREAT-WHU/MASt3R-Fusion) · [Wuhan data](https://github.com/GREAT-WHU/MASt3R-Fusion#run-on-wuhan-dataset-v--i--g)
 - **TSC-Net: A Roadside Tree Structure Parameter Computation Network Using Street-View Images**<br>
   Long et al. (2026). *Geo-spatial Information Science* · [DOI](https://doi.org/10.1080/10095020.2026.2626665) · [Code](https://github.com/WHU-USI3DV/TSC-Net) · [Test data](https://github.com/WHU-USI3DV/TSC-Net#-datasets)
@@ -636,14 +651,29 @@
 
 ## 7. Future research directions
 
-<a name="high-resolution-processing-and-uncertainty-quantification"></a>
+One way to combine deep learning with classical SfM is to use learned predictions to initialize bundle adjustment, as in [MASt3R-SfM](#mast3r-sfm). How much this improves accuracy on well-conditioned aerial blocks remains an open question.
 
-### High-resolution bundle adjustment
+<a name="high-resolution-processing-and-uncertainty-quantification"></a>
+<a name="high-resolution-bundle-adjustment"></a>
+
+### High-resolution processing and scalability
+
+Can feed-forward SfM handle 500–5,000 images at 20–50 megapixels each? [FastVGGT](#fastvggt) merges tokens and [Faster VGGT](#faster-vggt) uses sparse attention. [VGG-T³](#vgg-ttt) and [VGGT-Long](#vggt-long) address large image counts. Both fine detail and consistent geometry across the entire block matter for mapping.
 
 - **Real-Time Bundle Adjustment for Ultra-High-Resolution UAV Imagery Using Adaptive Patch-Based Feature Tracking**<br>
   Iz et al. (2025). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2511.06152) · [arXiv](https://arxiv.org/abs/2511.06152)
 
+### Camera calibration and distortion modeling
+
+[MapAnything](#mapanything) and [Pow3R](#pow3r) can use known camera intrinsics. Self-calibration would require estimating the intrinsics and lens distortion from the image block itself.
+
+### Georeferencing and navigation sensor integration
+
+[MASt3R-Fusion](#mast3r-fusion) combines visual predictions with GNSS and inertial observations. [Zhao et al.](#inertial-token) encode inertial measurements in a transformer. For aerial mapping, one option is to refine predicted poses by [bundle adjustment](#bundle-adjustment-and-optimization) with weighted ground control and navigation observations.
+
 ### Uncertainty quantification
+
+How well do the confidence scores of [DUSt3R](#dust3r) and [MASt3R](#mast3r) predict metric error? A network trained to predict positional and pose uncertainty could be evaluated against independent measurements and compared with classical error propagation.
 
 - **A Critical Analysis of Internal Reliability for Uncertainty Quantification of Dense Image Matching in Multi-View Stereo**<br>
   Huang & Qin (2023). *ISPRS Annals* · [DOI](https://doi.org/10.5194/isprs-annals-X-1-W1-2023-517-2023)
@@ -652,7 +682,15 @@
 - **Error propagation** · Uncertainty Quantification Framework for Aerial and UAV Photogrammetry through Error Propagation<br>
   Huang & Qin (2026b). *ISPRS J. Photogramm. Remote Sens.* · [DOI](https://doi.org/10.1016/j.isprsjprs.2026.04.047) · [Python code](https://github.com/GDAOSU/UncertaintyQuantification) · [UseGeo data](https://usegeo.fbk.eu/data) · [Examples](https://github.com/GDAOSU/UncertaintyQuantification#-examples) · [Dortmund data](https://github.com/3DOM-FBK/NeRFBK)
 
-### Evaluation across flight altitudes
+### Training data diversity
+
+Can training on aerial imagery with known camera positions and flight altitudes improve metric scale recovery? [UseGeo](#usegeo) and [ISPRS Multi-Platform](#isprs-multi-platform) offer aerial imagery for such studies. Training and evaluation must use separate sites and image blocks.
+
+<a name="evaluation-across-flight-altitudes"></a>
+
+### Evaluation infrastructure
+
+Compare feed-forward and classical SfM on the same [aerial blocks](#aerial-block-evaluation) at full and reduced resolution. Report both angular pose accuracy and RMSE at independently surveyed check points. Sky2Ground covers a range of altitudes, but its evaluation does not include georeferenced check-point RMSE.
 
 - **Sky2Ground: A Benchmark for Site Modeling under Varying Altitude**<br>
   Wang et al. (2026). *CVPR* · [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Sky2Ground_A_Benchmark_for_Site_Modeling_under_Varying_Altitude_CVPR_2026_paper.html) · [Project](https://sky2ground2026.github.io/sky2ground/) · [Code](https://github.com/zhyw86/Sky2Ground) · [Data](https://huggingface.co/datasets/letsGoBlind/Sky2Ground)
