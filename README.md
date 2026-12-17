@@ -1,417 +1,392 @@
 # Awesome SfM Review
 
-> Companion resource list for the review paper
-> **"Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective"**
-> by Debao Huang, Rongjun Qin (in preparation)
+**Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective**
 
-Papers, datasets, and open-source tools organized by the manuscript's section structure. Each entry links to the paper (publisher DOI preferred; arXiv only when no publisher version exists), official code, and project page where available.
+Debao Huang and Rongjun Qin · Accepted for publication in *Geo-spatial Information Science*.
 
----
+The 228 references below follow the topics in the review. Each work is listed once. Links point to papers, project pages, implementations and datasets where available.
 
-## Contents
+[Foundations and surveys](#1-foundations-and-surveys) · [Classical SfM](#2-classical-sfm) · [Learning in classical SfM](#3-learning-in-classical-sfm) · [End-to-end and feed-forward SfM](#4-end-to-end-and-feed-forward-sfm) · [Benchmarks and evaluation](#5-benchmarks-and-evaluation) · [Photogrammetric practice](#6-photogrammetric-practice) · [Future research directions](#7-future-research-directions) · [Citation](#citation)
 
-- [1. Introduction: Foundational SfM Works & Surveys](#1-introduction-foundational-sfm-works--surveys)
-- [2. Classical SfM Fundamentals](#2-classical-sfm-fundamentals)
-- [3. Deep Learning as Module-Level Replacements](#3-deep-learning-as-module-level-replacements)
-- [4. End-to-End and Feed-Forward SfM](#4-end-to-end-and-feed-forward-sfm)
-- [5. Benchmark Datasets](#5-benchmark-datasets)
-- [6. Open-Source SfM Pipelines](#6-open-source-sfm-pipelines)
-- [7. Evaluation on Photogrammetric Data](#7-evaluation-on-photogrammetric-data)
+**Quick links**
 
----
+[Open-source pipelines](#open-source-pipelines) · [Feed-forward models](#42-feed-forward-pointmap-regression) · [Photogrammetric datasets](#photogrammetric-and-uav-benchmarks) · [Computer vision datasets](#computer-vision-benchmarks)
 
-## 1. Introduction: Foundational SfM Works & Surveys
+## 1. Foundations and surveys
 
-### Origins
+### Origins and geometric foundations
 
-- **The interpretation of structure from motion** — Ullman, 1979. *Proc. Royal Society B.* [[paper]](https://doi.org/10.1098/rspb.1979.0006)
-- **The interpretation of visual motion** — Ullman, 1977. *MIT, PhD thesis.*
-- **The kinetic depth effect** — Wallach & O'Connell, 1953. *J. Experimental Psychology.* [[paper]](https://doi.org/10.1037/h0056880)
-- **Structure from motion: origins and originality** — Granshaw, 2018. *The Photogrammetric Record.* [[paper]](https://doi.org/10.1111/phor.12237)
-- **Shape and motion from image streams under orthography: a factorization method** — Tomasi & Kanade, 1992. *IJCV.* [[paper]](https://doi.org/10.1007/BF00129684)
-- **A computer algorithm for reconstructing a scene from two projections** — Longuet-Higgins, 1981. *Nature.* [[paper]](https://doi.org/10.1038/293133a0)
-- **In defense of the eight-point algorithm** — Hartley, 1997. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/34.601246)
-- **Multiple view geometry in computer vision** — Hartley & Zisserman, 2003. *Cambridge University Press.* [[paper]](https://doi.org/10.1017/CBO9780511811685)
-- **Bundle adjustment — a modern synthesis** — Triggs, McLauchlan, Hartley, Fitzgibbon, 2000. *Vision Algorithms Workshop.* [[paper]](https://doi.org/10.1007/3-540-44480-7_21)
+- **The Kinetic Depth Effect** — Wallach & O’Connell (1953). *Journal of Experimental Psychology*. [DOI](https://doi.org/10.1037/h0056880)
+- **The Interpretation of Visual Motion** — Ullman (1977). *MIT, PhD thesis*. [thesis](https://dspace.mit.edu/entities/publication/21e61f8c-f787-4e96-b17f-100b5ba3bfb5)
+- **The Interpretation of Structure from Motion** — Ullman (1979). *Proceedings of the Royal Society B*. [DOI](https://doi.org/10.1098/rspb.1979.0006)
+- **Structure from Motion: Origins and Originality** — Granshaw (2018). *The Photogrammetric Record*. [DOI](https://doi.org/10.1111/phor.12237)
+- **A Computer Algorithm for Reconstructing a Scene from Two Projections** — Longuet-Higgins (1981). *Nature*. [DOI](https://doi.org/10.1038/293133a0)
+- **Shape and Motion from Image Streams under Orthography: A Factorization Method** — Tomasi & Kanade (1992). *IJCV*. [DOI](https://doi.org/10.1007/bf00129684)
+- **In Defense of the Eight-Point Algorithm** — Hartley (1997). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/34.601246)
+- **Multiple View Geometry in Computer Vision** — Hartley & Zisserman (2003). *Cambridge University Press*. [DOI](https://doi.org/10.1017/cbo9780511811685) · [project](https://www.robots.ox.ac.uk/~vgg/hzbook/index.html)
+- **Bundle Adjustment—a Modern Synthesis** — Triggs et al. (2000). *Vision Algorithms*. [DOI](https://doi.org/10.1007/3-540-44480-7_21)
 
-### Foundational SfM systems
+### Large-scale reconstruction
 
-- **Photo tourism: exploring photo collections in 3D** — Snavely, Seitz, Szeliski, 2006. *SIGGRAPH.* [[paper]](https://doi.org/10.1145/1179352.1141964) [[project]](https://phototour.cs.washington.edu/)
-- **Modeling the world from internet photo collections** — Snavely, Seitz, Szeliski, 2008. *IJCV.* [[paper]](https://doi.org/10.1007/s11263-007-0107-3)
-- **Building Rome in a day** — Agarwal, Furukawa, Snavely, Simon, Curless, Seitz, Szeliski, 2011. *CACM.* [[paper]](https://doi.org/10.1145/2001269.2001293)
-- **Building Rome on a cloudless day** — Frahm et al., 2010. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-642-15561-1_27)
-- **Reconstructing the world in six days (as captured by the Yahoo 100 million image dataset)** — Heinly, Schönberger, Dunn, Frahm, 2015. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2015/html/Heinly_Reconstructing_the_World_2015_CVPR_paper.html)
+- **Photo Tourism: Exploring Photo Collections in 3D** — Snavely et al. (2006). *SIGGRAPH*. [DOI](https://doi.org/10.1145/1179352.1141964) · [project](https://phototour.cs.washington.edu/) · [data](https://phototour.cs.washington.edu/datasets/)
+- **Bundler** · Modeling the World from Internet Photo Collections — Snavely et al. (2008). *IJCV*. [DOI](https://doi.org/10.1007/s11263-007-0107-3) · [project](https://www.cs.cornell.edu/~snavely/bundler/) · [code](https://github.com/snavely/bundler_sfm)
+- **Building Rome in a Day** — Agarwal et al. (2011). *Communications of the ACM*. [DOI](https://doi.org/10.1145/2001269.2001293) · [project](https://grail.cs.washington.edu/rome/)
 
-### SfM surveys
+### SfM, SLAM and reconstruction surveys
 
-- **A survey of structure from motion** — Özyeşil, Voroninski, Basri, Singer, 2017. *Acta Numerica.* [[paper]](https://doi.org/10.1017/S096249291700006X)
-- **A taxonomy of structure from motion methods** — Arrigoni, 2025. [[arXiv]](https://arxiv.org/abs/2505.15814)
-- **Efficient structure from motion for large-scale UAV images: A review and a comparison of SfM tools** — Jiang, Jiang, Jiang, 2020. *ISPRS J.* [[paper]](https://doi.org/10.1016/j.isprsjprs.2020.04.016)
-- **Structure from motion photogrammetry in forestry: A review** — Iglhaut, Cabo, Puliti, Piermattei, O'Connor, Rosette, 2019. *Current Forestry Reports.* [[paper]](https://doi.org/10.1007/s40725-019-00094-3)
-- **Applications of structure from motion: a survey** — Wei, Kang, Yang, Wu, 2013. *J. Zhejiang University C.* [[paper]](https://doi.org/10.1631/jzus.CIDE1302)
-- **A comparative analysis of SIFT, SURF, KAZE, AKAZE, ORB, and BRISK** — Tareen & Saleem, 2018. *iCoMET.* [[paper]](https://doi.org/10.1109/ICOMET.2018.8346440)
-- **A survey on feed-forward 3D reconstruction** — Zhang et al., 2025. [[arXiv]](https://arxiv.org/abs/2507.14501)
+- **A Survey of Structure from Motion** — Özyeşil et al. (2017). *Acta Numerica*. [DOI](https://doi.org/10.1017/s096249291700006x)
+- **A Taxonomy of Structure from Motion Methods** — Arrigoni (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2505.15814) · [arXiv](https://arxiv.org/abs/2505.15814)
+- **Efficient Structure from Motion for Large-Scale UAV Images: A Review and a Comparison of SfM Tools** — Jiang et al. (2020). *ISPRS J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.isprsjprs.2020.04.016)
+- **Structure from Motion Photogrammetry in Forestry: A Review** — Iglhaut et al. (2019). *Current Forestry Reports*. [DOI](https://doi.org/10.1007/s40725-019-00094-3)
+- **Applications of Structure from Motion: A Survey** — Wei et al. (2013). *Journal of Zhejiang University SCIENCE C*. [DOI](https://doi.org/10.1631/jzus.cide1302)
+- **A Comprehensive Survey of Visual SLAM Algorithms** — Macario Barros et al. (2022). *Robotics*. [DOI](https://doi.org/10.3390/robotics11010024)
+- **Visual SLAM Algorithms: A Survey from 2010 to 2016** — Taketomi et al. (2017). *IPSJ Transactions on Computer Vision and Applications*. [DOI](https://doi.org/10.1186/s41074-017-0027-2)
+- **Past, Present, and Future of Simultaneous Localization and Mapping: Toward the Robust-Perception Age** — Cadena et al. (2016). *IEEE Transactions on Robotics*. [DOI](https://doi.org/10.1109/tro.2016.2624754)
+- **Advances in Feed-Forward 3D Reconstruction and View Synthesis: A Survey** — Zhang et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2507.14501) · [arXiv](https://arxiv.org/abs/2507.14501) · [project](https://fnzhan.com/projects/Feed-Forward-3D) · [reading list](https://github.com/Inception3D/awesome-Feedforward-3D-and-NVS)
+- **Review of Feed-Forward 3D Reconstruction: From DUSt3R to VGGT** — Zhang et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2507.08448) · [arXiv](https://arxiv.org/abs/2507.08448)
 
-### Related SLAM surveys
+## 2. Classical SfM
 
-- **A comprehensive survey of visual SLAM algorithms** — Macario Barros, Michel, Moline, Corre, Carrel, 2022. *Robotics.* [[paper]](https://doi.org/10.3390/robotics11010024)
-- **Visual SLAM algorithms: A survey from 2010 to 2016** — Taketomi, Uchiyama, Ikeda, 2017. *IPSJ Trans. Computer Vision and Applications.* [[paper]](https://doi.org/10.1186/s41074-017-0027-2)
-- **Past, present, and future of simultaneous localization and mapping: Toward the robust-perception age** — Cadena et al., 2017. *IEEE T-RO.* [[paper]](https://doi.org/10.1109/TRO.2016.2624754)
+### 2.1 Feature detection and matching
 
----
+- **Harris** · A Combined Corner and Edge Detector — Harris & Stephens (1988). *Alvey Vision Conference*. [DOI](https://doi.org/10.5244/C.2.23)
+- **SIFT** · Object Recognition from Local Scale-Invariant Features — Lowe (1999). *ICCV*. [DOI](https://doi.org/10.1109/iccv.1999.790410) · [project](https://www.cs.ubc.ca/~lowe/keypoints/)
+- **SIFT** · Distinctive Image Features from Scale-Invariant Keypoints — Lowe (2004). *IJCV*. [DOI](https://doi.org/10.1023/b:visi.0000029664.99615.94) · [project](https://www.cs.ubc.ca/~lowe/keypoints/)
+- **SURF: Speeded up Robust Features** — Bay et al. (2006). *ECCV*. [DOI](https://doi.org/10.1007/11744023_32) · [project](https://people.ee.ethz.ch/~surf/download_ac.html) · [code](https://github.com/herbertbay/SURF)
+- **FAST** · Machine Learning for High-Speed Corner Detection — Rosten & Drummond (2006). *ECCV*. [DOI](https://doi.org/10.1007/11744023_34) · [project](https://www.edwardrosten.com/work/fast.html)
+- **BRIEF: Binary Robust Independent Elementary Features** — Calonder et al. (2010). *ECCV*. [DOI](https://doi.org/10.1007/978-3-642-15561-1_56)
+- **ORB: An Efficient Alternative to SIFT or SURF** — Rublee et al. (2011). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2011.6126544)
+- **BRISK: Binary Robust Invariant Scalable Keypoints** — Leutenegger et al. (2011). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2011.6126542) · [code](https://github.com/ethz-mrl/brisk)
+- **KAZE Features** — Alcantarilla et al. (2012). *ECCV*. [DOI](https://doi.org/10.1007/978-3-642-33783-3_16) · [code](https://github.com/pablofdezalc/kaze)
+- **Fast Explicit Diffusion for Accelerated Features in Nonlinear Scale Spaces** — Alcantarilla et al. (2013). *BMVC*. [DOI](https://doi.org/10.5244/c.27.13) · [code](https://github.com/pablofdezalc/akaze)
+- **A Performance Evaluation of Local Descriptors** — Mikolajczyk & Schmid (2005). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2005.188) · [data](https://www.robots.ox.ac.uk/~vgg/research/affine/index.html)
 
-## 2. Classical SfM Fundamentals
+#### Lines and planes
 
-### 2.1 Feature Detection and Matching (Classical)
+- **LSD: A Fast Line Segment Detector with a False Detection Control** — Von Gioi et al. (2010). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2008.300) · [implementation](https://www.ipol.im/pub/art/2012/gjmr-lsd/)
+- **Structure-from-Motion Using Lines: Representation, Triangulation, and Bundle Adjustment** — Bartoli & Sturm (2005). *CVIU*. [DOI](https://doi.org/10.1016/j.cviu.2005.06.001)
+- **Line-Based Structure from Motion for Urban Environments** — Schindler et al. (2006). *3DPVT*. [DOI](https://doi.org/10.1109/3dpvt.2006.90)
+- **Robust Plane-Based Structure from Motion** — Zhou et al. (2012). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2012.6247837)
+- **Locally Planar Patch Features for Real-Time Structure from Motion** — Molton et al. (2004). *BMVC*. [DOI](https://doi.org/10.5244/c.18.90)
+- **Motion and Structure from Motion in a Piecewise Planar Environment** — Faugeras & Lustman (1988). *IJPRAI*. [DOI](https://doi.org/10.1142/s0218001488000285)
+- **Line mapping** · 3D Line Mapping Revisited — Liu et al. (2023). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52729.2023.02054) · [code](https://github.com/cvg/limap) · [docs](https://b1ueber2y.me/projects/LIMAP/docs/index.html)
 
-#### Detectors / descriptors
+#### Image pair selection and view graphs
 
-- **A combined corner and edge detector** — Harris & Stephens, 1988. *Alvey Vision Conf.* [[paper]](https://doi.org/10.5244/C.2.23)
-- **Distinctive image features from scale-invariant keypoints** — Lowe, 2004. *IJCV.* [[paper]](https://doi.org/10.1023/B:VISI.0000029664.99615.94)
-- **Object recognition from local scale-invariant features** — Lowe, 1999. *ICCV.* [[paper]](https://doi.org/10.1109/ICCV.1999.790410)
-- **Surf: Speeded up robust features** — Bay, Tuytelaars, Van Gool, 2006. *ECCV.* [[paper]](https://doi.org/10.1007/11744023_32)
-- **Machine learning for high-speed corner detection** — Rosten & Drummond, 2006. *ECCV.* [[paper]](https://doi.org/10.1007/11744023_34)
-- **Brief: Binary robust independent elementary features** — Calonder, Lepetit, Strecha, Fua, 2010. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-642-15561-1_56)
-- **ORB: An efficient alternative to SIFT or SURF** — Rublee, Rabaud, Konolige, Bradski, 2011. *ICCV.* [[paper]](https://doi.org/10.1109/ICCV.2011.6126544)
-- **BRISK: Binary robust invariant scalable keypoints** — Leutenegger, Chli, Siegwart, 2011. *ICCV.* [[paper]](https://doi.org/10.1109/ICCV.2011.6126542)
-- **KAZE features** — Alcantarilla, Bartoli, Davison, 2012. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-642-33783-3_16)
-- **Fast Explicit Diffusion for Accelerated Features in Nonlinear Scale Spaces** — Alcantarilla, Nuevo, Bartoli, 2013. *BMVC.* [[paper]](https://doi.org/10.5244/C.27.13)
-- **A performance evaluation of local descriptors** — Mikolajczyk & Schmid, 2005. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/TPAMI.2005.188)
+- **Scalable Recognition with a Vocabulary Tree** — Nistér & Stewenius (2006). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2006.264)
+- **Object Retrieval with Large Vocabularies and Fast Spatial Matching** — Philbin et al. (2007). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2007.383172)
+- **NetVLAD: CNN Architecture for Weakly Supervised Place Recognition** — Arandjelović et al. (2016). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2016.572) · [project](https://www.di.ens.fr/willow/research/netvlad/) · [code](https://github.com/Relja/netvlad)
+- **GraphMatch: Efficient Large-Scale Graph Construction for Structure from Motion** — Cui et al. (2017). *3DV*. [DOI](https://doi.org/10.1109/3dv.2017.00028)
+- **View-Graph Selection Framework for SfM** — Shah et al. (2018). *ECCV*. [DOI](https://doi.org/10.1007/978-3-030-01228-1_33)
+- **Efficient SfM for Large-Scale UAV Images Based on Graph-Indexed BoW and Parallel-Constructed BA Optimization** — Liu et al. (2022). *Remote Sensing*. [DOI](https://doi.org/10.3390/rs14215619)
+- **Graph-Based Consistent Matching for Structure-from-Motion** — Shen et al. (2016). *ECCV*. [DOI](https://doi.org/10.1007/978-3-319-46487-9_9)
 
-#### Line / plane features
+### 2.2 Camera calibration
 
-- **3D line mapping revisited** — Liu, Pautrat, Larsson, Pollefeys, 2023. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2023/html/Liu_3D_Line_Mapping_Revisited_CVPR_2023_paper.html) [[code]](https://github.com/cvg/limap)
-- **Line-based structure from motion for urban environments** — Schindler, Krishnamurthy, Dellaert, 2006. *3DPVT.* [[paper]](https://doi.org/10.1109/3DPVT.2006.90)
-- **LSD: A fast line segment detector with a false detection control** — Von Gioi, Jakubowicz, Morel, Randall, 2008. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/TPAMI.2008.300)
-- **Structure-from-motion using lines: Representation, triangulation, and bundle adjustment** — Bartoli & Sturm, 2005. *CVIU.* [[paper]](https://doi.org/10.1016/j.cviu.2005.03.002)
-- **Robust plane-based structure from motion** — Zhou, Jin, Ma, 2012. *CVPR.* [[paper]](https://doi.org/10.1109/CVPR.2012.6247837)
-- **Locally planar patch features for real-time structure from motion** — Molton, Davison, Reid, 2004. *BMVC.* [[paper]](https://doi.org/10.5244/C.18.93)
-- **Motion and structure from motion in a piecewise planar environment** — Faugeras & Lustman, 1988. *IJPRAI.* [[paper]](https://doi.org/10.1142/S0218001488000285)
+- **Decentred Lens-Systems** — Conrady (1919). *Monthly Notices of the Royal Astronomical Society*. [DOI](https://doi.org/10.1093/mnras/79.5.384)
+- **Decentering Distortion of Lenses** — Brown (1966). *Photogrammetric Engineering*. [record](https://ndlsearch.ndl.go.jp/books/R100000136-I1572543025370475904)
+- **Close-Range Camera Calibration** — Brown (1971). *Photogrammetric Engineering* 37 (8), 855–866. [record](https://ndlsearch.ndl.go.jp/books/R100000136-I1570009749197360000)
+- **Analytical Self-Calibration** — Kenefick, Gyer & Harp (1972). *Photogrammetric Engineering* 38 (11), 1117–1126. [archived PDF](https://web.archive.org/web/20240418013432/https://www.asprs.org/wp-content/uploads/pers/1972journal/nov/1972_nov_1117-1126.pdf)
+- **Digital Camera Self-Calibration** — Fraser (1997). *ISPRS J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/s0924-2716(97)00005-1)
+- **A Flexible New Technique for Camera Calibration** — Zhang (2000). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/34.888718) · [project](https://www.microsoft.com/en-us/research/project/a-flexible-new-technique-for-camera-calibration-2/)
 
-#### Image pair selection
+### 2.3 SfM reconstruction
 
-- **Scalable recognition with a vocabulary tree** — Nister & Stewenius, 2006. *CVPR.* [[paper]](https://doi.org/10.1109/CVPR.2006.264)
-- **Object retrieval with large vocabularies and fast spatial matching** — Philbin, Chum, Isard, Sivic, Zisserman, 2007. *CVPR.* [[paper]](https://doi.org/10.1109/CVPR.2007.383172)
-- **A vote-and-verify strategy for fast spatial verification in image retrieval** — Schönberger, Price, Sattler, Frahm, Pollefeys, 2017. *ACCV.* [[paper]](https://doi.org/10.1007/978-3-319-54181-5_21)
-- **GraphMatch: Efficient large-scale graph construction for structure from motion** — Cui, Gao, Shen, Hu, Quan, 2017. *3DV.* [[paper]](https://doi.org/10.1109/3DV.2017.00029)
-- **View-graph selection framework for SfM** — Shah, Srivastava, Narayanan, 2018. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-030-01264-9_32)
-- **Efficient SFM for large-scale UAV images based on graph-indexed BoW and parallel-constructed BA optimization** — Liu, Gao, Jiang, Jiang, 2022. *Remote Sensing.* [[paper]](https://doi.org/10.3390/rs14215619)
-- **Graph-based consistent matching for structure-from-motion** — Shen, Zhu, Fang, Wang, Quan, 2016. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-319-46487-9_9)
-- **Large-scale image retrieval with attentive deep local features** — Noh, Araujo, Sim, Weyand, Han, 2017. *ICCV.* [[paper]](https://openaccess.thecvf.com/content_iccv_2017/html/Noh_Large-Scale_Image_Retrieval_ICCV_2017_paper.html) [[code]](https://github.com/tensorflow/models/tree/master/research/delf)
+#### Relative orientation, minimal solvers and initialization
 
-### 2.2 Camera Models and Calibration
+- **A Rational Algebraic Formulation of the Problem of Relative Orientation** — Thompson (1959). *The Photogrammetric Record*. [DOI](https://doi.org/10.1111/j.1477-9730.1959.tb01267.x)
+- **An Efficient Solution to the Five-Point Relative Pose Problem** — Nistér (2004). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2004.17)
+- **RANSAC** · Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography — Fischler & Bolles (1981). *Communications of the ACM*. [DOI](https://doi.org/10.1145/358669.358692)
+- **Complete Solution Classification for the Perspective-Three-Point Problem** — Gao et al. (2003). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2003.1217599)
+- **An Analytic Solution for the Perspective 4-Point Problem** — Horaud et al. (1989). *Computer Vision, Graphics, and Image Processing*. [DOI](https://doi.org/10.1016/0734-189x(89)90052-2)
+- **EPnP: An Accurate O(n) Solution to the PnP Problem** — Lepetit et al. (2009). *IJCV*. [DOI](https://doi.org/10.1007/s11263-008-0152-6) · [project](https://www.epfl.ch/labs/cvlab/software/multi-view-stereo/epnp/) · [code](https://github.com/cvlab-epfl/EPnP)
+- **A Robust O (n) Solution to the Perspective-n-Point Problem** — Li et al. (2012). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2012.41)
+- **Determining an Initial Image Pair for Fixing the Scale of a 3D Reconstruction from an Image Sequence** — Beder & Steffen (2006). *Pattern Recognition*. [DOI](https://doi.org/10.1007/11861898_66)
+- **Camera triplets** · Revisiting Minimal Solver of Camera Triplets for Incremental Structure-from-Motion — Huang & Qin (2026a). *The Photogrammetric Record*. [DOI](https://doi.org/10.1111/phor.70041)
 
-- **Decentred lens-systems** — Conrady, 1919. *Monthly Notices of the Royal Astronomical Society.* [[paper]](https://doi.org/10.1093/mnras/79.5.384)
-- **Decentering distortion of lenses** — Brown, 1966. *Photogrammetric Engineering.*
-- **Close-range camera calibration** — Brown, 1971. *Photogrammetric Engineering.*
-- **A rational algebraic formulation of the problem of relative orientation** — Thompson, 1959. *The Photogrammetric Record.* [[paper]](https://doi.org/10.1111/j.1477-9730.1959.tb01490.x)
-- **Analytical self-calibration** — Kenefick, 1972. *Photogrammetric Engineering.*
-- **The bundle adjustment — progress and prospect** — Brown, 1976. *XIII Congress of the ISPRS, Helsinki.*
-- **Digital camera self-calibration** — Fraser, 1997. *ISPRS J.* [[paper]](https://doi.org/10.1016/S0924-2716(97)00005-1)
-- **A flexible new technique for camera calibration** — Zhang, 2000. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/34.888718)
+#### Incremental, global and hierarchical reconstruction
 
-### 2.3 SfM Reconstruction and Bundle Adjustment
+- **Towards Linear-Time Incremental Structure from Motion** — Wu (2013). *3DV*. [DOI](https://doi.org/10.1109/3dv.2013.25)
+- **Scene Reconstruction and Visualization from Internet Photo Collections** — Snavely (2008). *University of Washington, PhD thesis*. [thesis](https://grail.cs.washington.edu/wp-content/uploads/2015/10/SnavelyPhd.pdf)
+- **Efficient and Robust Large-Scale Rotation Averaging** — Chatterjee & Govindu (2013). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2013.70)
+- **Robust Rotation and Translation Estimation in Multiview Reconstruction** — Martinec & Pajdla (2007). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2007.383115)
+- **Global Fusion of Relative Motions for Robust, Accurate and Scalable Structure from Motion** — Moulon et al. (2013). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2013.403)
+- **Robust Global Translations with 1DSfM** — Wilson & Snavely (2014). *ECCV*. [DOI](https://doi.org/10.1007/978-3-319-10578-9_5) · [project](https://www.cs.cornell.edu/projects/1dsfm/) · [code](https://github.com/wilsonkl/SfM_Init)
+- **Combining Two-View Constraints for Motion Estimation** — Govindu (2001). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2001.990963)
+- **Global Structure-from-Motion by Similarity Averaging** — Cui & Tan (2015). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2015.105)
+- **GLOMAP** · Global Structure-from-Motion Revisited — Pan et al. (2024). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-73661-2_4) · [arXiv](https://arxiv.org/abs/2407.20219) · [project](https://lpanaf.github.io/eccv24_glomap/) · [current code](https://github.com/colmap/colmap) · [original code](https://github.com/colmap/glomap)
+- **Improving the Efficiency of Hierarchical Structure-and-Motion** — Gherardi et al. (2010). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2010.5539782)
+- **Structure-and-Motion Pipeline on a Hierarchical Cluster Tree** — Farenzena et al. (2009). *ICCV Workshops*. [DOI](https://doi.org/10.1109/iccvw.2009.5457435)
+- **Efficient Structure from Motion by Graph Optimization** — Havlena et al. (2010). *ECCV*. [DOI](https://doi.org/10.1007/978-3-642-15552-9_8)
 
-#### Fundamentals
+#### Bundle adjustment and optimization
 
-- **Observations and least squares** — Mikhail & Ackermann, 1976.
-- **Close-range photogrammetry and 3D imaging** — Luhmann, Robson, Kyle, Boehm, 2023. *Walter de Gruyter.* [[paper]](https://doi.org/10.1515/9783111029672)
-- **A method for the solution of certain non-linear problems in least squares** — Levenberg, 1944. *Quart. Appl. Math.* [[paper]](https://doi.org/10.1090/qam/10666)
-- **An algorithm for least-squares estimation of nonlinear parameters** — Marquardt, 1963. *SIAM J. Appl. Math.* [[paper]](https://doi.org/10.1137/0111030)
-- **A testing procedure for use in geodetic networks** — Baarda, 1968. *Netherlands Geodetic Commission.*
-- **ASPRS positional accuracy standards for digital geospatial data** — ASPRS, 2024. [[site]](https://www.asprs.org/a/society/divisions/pad/Accuracy/Positional_Accuracy_Standards.pdf)
+- **The Bundle Adjustment – Progress and Prospects** — Brown (1976). *XIII ISPRS Congress*. [paper](https://lear.inrialpes.fr/people/triggs/pubs/Brown-IAP76.pdf)
+- **Observations and Least Squares** — Mikhail (1976). *IEP*. [record](https://books.google.com/books/about/Observations_and_Least_Squares.html?id=Yx3vAAAAMAAJ)
+- **Close-Range Photogrammetry and 3D Imaging** — Luhmann et al. (2023). *De Gruyter*. [DOI](https://doi.org/10.1515/9783111029672)
+- **A Method for the Solution of Certain Non-Linear Problems in Least Squares** — Levenberg (1944). *Quarterly of Applied Mathematics*. [DOI](https://doi.org/10.1090/qam/10666)
+- **An Algorithm for Least-Squares Estimation of Nonlinear Parameters** — Marquardt (1963). *Journal of the Society for Industrial and Applied Mathematics*. [DOI](https://doi.org/10.1137/0111030)
+- **A Testing Procedure for Use in Geodetic Networks** — Baarda (1968). *Netherlands Geodetic Commission*. [DOI](https://doi.org/10.54419/t8w4sg)
+- **Multi-camera SfM** · Constrained Bundle Adjustment for Structure from Motion Using Uncalibrated Multi-Camera Systems — Huang et al. (2022). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprs-annals-V-2-2022-17-2022)
+- **Motion constraints** · Bundle Adjustment with Motion Constraints for Uncalibrated Multi-Camera Systems at the Ground Level — Huang et al. (2024). *ISPRS J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.isprsjprs.2024.04.023) · [video](https://www.youtube.com/watch?v=PZBTL2nrwWs)
+- **Ceres Solver** — Agarwal et al. (n.d.). *Software*. [site](https://ceres-solver.org/) · [code](https://github.com/ceres-solver/ceres-solver) · [docs](https://ceres-solver.github.io/ceres-solver/)
+- **g2o: A General Framework for Graph Optimization** — Kümmerle et al. (2011). *ICRA*. [DOI](https://doi.org/10.1109/icra.2011.5979949) · [code](https://github.com/RainerKuemmerle/g2o)
 
-#### Two-view geometry and minimal solvers
+#### Open-source pipelines
 
-- **An efficient solution to the five-point relative pose problem** — Nistér, 2004. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/TPAMI.2004.17)
-- **Random sample consensus: a paradigm for model fitting with applications to image analysis and automated cartography** — Fischler & Bolles, 1981. *CACM.* [[paper]](https://doi.org/10.1145/358669.358692)
-- **Complete solution classification for the perspective-three-point problem** — Gao, Hou, Tang, Cheng, 2003. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/TPAMI.2003.1217599)
-- **An analytic solution for the perspective 4-point problem** — Horaud, Conio, Leboulleux, Lacolle, 1989. *CVGIP.* [[paper]](https://doi.org/10.1016/0734-189X(89)90052-2)
-- **EPnP: An accurate O(n) solution to the PnP problem** — Lepetit, Moreno-Noguer, Fua, 2009. *IJCV.* [[paper]](https://doi.org/10.1007/s11263-008-0152-6)
-- **A robust O(n) solution to the perspective-n-point problem** — Li, Xu, Xie, 2012. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/TPAMI.2012.41)
-- **Direct linear transformation from comparator coordinates into object space coordinates in close-range photogrammetry** — Abdel-Aziz & Karara, 1971. [[paper]](https://doi.org/10.14358/PERS.81.2.103) *(reprinted 2015, PE&RS.)*
-- **Determining an initial image pair for fixing the scale of a 3D reconstruction from an image sequence** — Beder & Steffen, 2006. *DAGM.* [[paper]](https://doi.org/10.1007/11861898_66)
+Table 2 compares the six pipelines below. GLOMAP development has moved to COLMAP. The OpenSfM entry links to both the current repository and the one cited in the review.
 
-#### Incremental SfM
+- **Meshroom** · AliceVision Meshroom: An Open-Source 3D Reconstruction Pipeline — Griwodz et al. (2021). *ACM MMSys*. [DOI](https://doi.org/10.1145/3458305.3478443) · [project](https://meshroom.org/) · [code](https://github.com/alicevision/Meshroom)
+- **COLMAP** · Structure-from-Motion Revisited — Schönberger & Frahm (2016). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2016.445) · [site](https://colmap.github.io/) · [code](https://github.com/colmap/colmap) · [data](https://colmap.github.io/datasets.html)
+- **OpenMVG: Open Multiple View Geometry** — Moulon et al. (2017). *RRPR*. [DOI](https://doi.org/10.1007/978-3-319-56414-2_5) · [code](https://github.com/openMVG/openMVG) · [docs](https://openmvg.readthedocs.io/en/latest/)
+- **ODM: A Command Line Toolkit to Generate Maps, Point Clouds, 3D Models and DEMs from Drone, Balloon or Kite Images** — OpenDroneMap contributors (n.d.). *Software*. [DOI](https://doi.org/10.5281/zenodo.3940598) · [project](https://opendronemap.org) · [code](https://github.com/OpenDroneMap/ODM) · [docs](https://docs.opendronemap.org/)
+- **OpenSfM – An Open Source Structure from Motion Library** — Mapillary (n.d.). *Software*. [current code](https://github.com/OpenSfM/OpenSfM) · [cited repo](https://github.com/mapillary/OpenSfM) · [docs](https://opensfm.org/docs/)
+- **MicMac – A Free, Open-Source Solution for Photogrammetry** — Rupnik et al. (2017). *Open Geospatial Data, Software and Standards*. [DOI](https://doi.org/10.1186/s40965-017-0027-2) · [code](https://github.com/micmacIGN/micmac) · [docs](https://github.com/micmacIGN/Documentation)
 
-- **Structure-from-motion revisited** (COLMAP) — Schönberger & Frahm, 2016. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html) [[code]](https://github.com/colmap/colmap) [[site]](https://colmap.github.io/)
-- **Towards linear-time incremental structure from motion** — Wu, 2013. *3DV.* [[paper]](https://doi.org/10.1109/3DV.2013.25)
-- **Scene reconstruction and visualization from internet photo collections** — Snavely, 2008. *PhD thesis, University of Washington.*
+#### Photogrammetric software and manuals
 
-#### Global SfM
+- **Agisoft Metashape User Manual: Professional Edition** — Agisoft LLC (2019). *Agisoft*. [software](https://www.agisoft.com/)
+- **Pix4D Photogrammetry Software** — Pix4D SA (n.d.). *Software*. [site](https://www.pix4d.com/)
+- **DJI Terra** — DJI (n.d.). *Software*. [site](https://enterprise.dji.com/dji-terra)
 
-- **Efficient and robust large-scale rotation averaging** — Chatterjee & Govindu, 2013. *ICCV.* [[paper]](https://doi.org/10.1109/ICCV.2013.70)
-- **Robust rotation and translation estimation in multiview reconstruction** — Martinec & Pajdla, 2007. *CVPR.* [[paper]](https://doi.org/10.1109/CVPR.2007.383115)
-- **Global fusion of relative motions for robust, accurate and scalable structure from motion** — Moulon, Monasse, Marlet, 2013. *ICCV.* [[paper]](https://doi.org/10.1109/ICCV.2013.403)
-- **Robust global translations with 1DSfM** — Wilson & Snavely, 2014. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-319-10578-9_5) [[project]](https://www.cs.cornell.edu/projects/1dsfm/)
-- **Combining two-view constraints for motion estimation** — Govindu, 2001. *CVPR.* [[paper]](https://doi.org/10.1109/CVPR.2001.991019)
-- **Global structure-from-motion by similarity averaging** — Cui, Gao, Shen, Hu, Quan, 2015. *ICCV.* [[paper]](https://doi.org/10.1109/ICCV.2015.105)
-- **Global structure-from-motion revisited** (GLOMAP) — Pan, Baráth, Pollefeys, Schönberger, 2024. *ECCV.* [[arXiv]](https://arxiv.org/abs/2407.20219) [[code]](https://github.com/colmap/glomap)
+#### Reconstruction and downstream applications
 
-#### Hierarchical SfM
-
-- **Improving the efficiency of hierarchical structure-and-motion** — Gherardi, Farenzena, Fusiello, 2010. *CVPR.* [[paper]](https://doi.org/10.1109/CVPR.2010.5539782)
-- **Structure-and-motion pipeline on a hierarchical cluster tree** — Farenzena, Fusiello, Gherardi, 2009. *ICCV Workshops.* [[paper]](https://doi.org/10.1109/ICCVW.2009.5457435)
-- **Efficient structure from motion by graph optimization** — Havlena, Torii, Pajdla, 2010. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-642-15552-9_8)
-
-#### Solvers and downstream
-
-- **Ceres solver: Tutorial & reference** — Agarwal, Mierle et al., 2012. [[code]](https://github.com/ceres-solver/ceres-solver) [[site]](http://ceres-solver.org/)
-- **g²o: A general framework for graph optimization** — Kümmerle, Grisetti, Strasdat, Konolige, Burgard, 2011. *ICRA.* [[paper]](https://doi.org/10.1109/ICRA.2011.5979949) [[code]](https://github.com/RainerKuemmerle/g2o)
-- **NeRF: Representing scenes as neural radiance fields for view synthesis** — Mildenhall, Srinivasan, Tancik, Barron, Ramamoorthi, Ng, 2021. *CACM.* [[paper]](https://doi.org/10.1145/3503250) [[project]](https://www.matthewtancik.com/nerf)
-- **3D Gaussian Splatting for real-time radiance field rendering** — Kerbl, Kopanas, Leimkühler, Drettakis, 2023. *ACM TOG.* [[paper]](https://doi.org/10.1145/3592433) [[code]](https://github.com/graphdeco-inria/gaussian-splatting) [[project]](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)
+- **NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis** — Mildenhall et al. (2021). *Communications of the ACM*. [DOI](https://doi.org/10.1145/3503250) · [project](https://www.matthewtancik.com/nerf)
+- **3DGS** · 3D Gaussian Splatting for Real-Time Radiance Field Rendering — Kerbl et al. (2023). *ACM TOG*. [DOI](https://doi.org/10.1145/3592433) · [project](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) · [code](https://github.com/graphdeco-inria/gaussian-splatting)
+- **CF-3DGS** · COLMAP-Free 3D Gaussian Splatting — Fu et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.01965) · [project](https://oasisyang.github.io/colmap-free-3dgs/) · [code](https://github.com/NVlabs/CF-3DGS)
+- **InstantSplat: Sparse-View Gaussian Splatting in Seconds** — Fan et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2403.20309) · [arXiv v6](https://arxiv.org/abs/2403.20309v6) · [project](https://instantsplat.github.io/) · [code](https://github.com/NVlabs/InstantSplat)
+- **Dynamic Urban Scene Modeling with 3D Gaussian Splatting from UAV Full Motion Videos** — Huang et al. (2025). *ISPRS Archives*. [DOI](https://doi.org/10.5194/isprs-archives-XLVIII-G-2025-649-2025)
+- **Multi-Tiling Neural Radiance Field (NeRF)—Geometric Assessment on Large-Scale Aerial Datasets** — Xu et al. (2024). *The Photogrammetric Record*. [DOI](https://doi.org/10.1111/phor.12498) · [arXiv](https://arxiv.org/abs/2310.00530) · [code](https://github.com/GDAOSU/multicamera_nerf) · [sample data](https://github.com/GDAOSU/multicamera_nerf#datasets) · [video](https://www.youtube.com/watch?v=8z3xfjRdSs8)
+- **Coral Mortality in a Mass Bleaching Event Influenced by Proximity to Diseased Tissue and Reef Topography** — Nivison et al. (2026). *Coral Reefs*. [DOI](https://doi.org/10.1007/s00338-026-02928-6) · [code and data](https://github.com/cln98332/Coral-mortality-in-a-mass-bleaching-event)
+- **A Volumetric Change Detection Framework Using UAV Oblique Photogrammetry – A Case Study of Ultra-High-Resolution Monitoring of Progressive Building Collapse** — Xu et al. (2021). *International Journal of Digital Earth*. [DOI](https://doi.org/10.1080/17538947.2021.1966527) · [lab page](https://github.com/GDAOSU/Publications/blob/main/Garage.md)
 
 ### 2.4 Georeferencing
 
-- **'Structure-from-Motion' photogrammetry: A low-cost, effective tool for geoscience applications** — Westoby, Brasington, Glasser, Hambrey, Reynolds, 2012. *Geomorphology.* [[paper]](https://doi.org/10.1016/j.geomorph.2012.08.021)
-- **Optimising UAV topographic surveys processed with structure-from-motion: Ground control quality, quantity and bundle adjustment** — James, Robson, d'Oleire-Oltmanns, Niethammer, 2017. *Geomorphology.* [[paper]](https://doi.org/10.1016/j.geomorph.2016.11.021)
-- **Evaluating the potential of post-processing kinematic (PPK) georeferencing for UAV-based structure-from-motion (SfM) photogrammetry and surface change detection** — Zhang et al., 2019. *Earth Surface Dynamics.* [[paper]](https://doi.org/10.5194/esurf-7-807-2019)
-- **Accuracy assessment of real-time kinematics (RTK) measurements on unmanned aerial vehicles (UAV) for direct geo-referencing** — Ekaso, Nex, Kerle, 2020. *Geo-spatial Information Science.* [[paper]](https://doi.org/10.1080/10095020.2019.1710437)
-- **Optimising UAV data acquisition and processing for photogrammetry: a review** — Pargieła, 2023. *Geomatics and Environmental Engineering.* [[paper]](https://doi.org/10.7494/geom.2023.17.3.29)
-- **Optimization of ground control point (GCP) configuration for unmanned aerial vehicle (UAV) survey using structure from motion (SFM)** — Villanueva & Blanco, 2019. *ISPRS Archives.* [[paper]](https://doi.org/10.5194/isprs-archives-XLII-4-W12-167-2019)
-- **Influences of the Ground Control Point (GCP) configuration on the UAV-derived Structure from Motion (SfM) in the coastal environment** — Luppichini, Paterni, Berton, Casarosa, Bini, 2025. *Earth Science Informatics.* [[paper]](https://doi.org/10.1007/s12145-024-01677-w)
-- **Direct georeferencing with on-board navigation components of light weight UAV platforms** — Pfeifer, Glira, Briese, 2012. *ISPRS Archives.* [[paper]](https://doi.org/10.5194/isprsarchives-XXXIX-B1-487-2012)
-- **Enhancing direct georeferencing using real-time kinematic UAVs and structure from motion-based photogrammetry for large-scale infrastructure** — Han & Han, 2024. *Drones.* [[paper]](https://doi.org/10.3390/drones8120736)
-- **Accuracy assessment of post-processing kinematic georeferencing based on uncrewed aerial vehicle-based structures from motion multi-view stereo photogrammetry** — Hayamizu, 2024. *Geographical Research.* [[paper]](https://doi.org/10.1111/1745-5871.12624)
-- **UAV photogrammetry accuracy assessment for corridor mapping based on the number and distribution of ground control points** — Ferrer-González, Agüera-Vega, Carvajal-Ramírez, Martínez-Carricondo, 2020. *Remote Sensing.* [[paper]](https://doi.org/10.3390/rs12152447)
-- **UAV photogrammetry** — Eisenbeiß, 2009. *PhD thesis, ETH Zurich.* [[paper]](https://doi.org/10.3929/ethz-a-005939264)
-- **Unmanned aerial systems for photogrammetry and remote sensing: A review** — Colomina & Molina, 2014. *ISPRS J.* [[paper]](https://doi.org/10.1016/j.isprsjprs.2014.02.013)
+- **‘Structure-from-Motion’ Photogrammetry: A Low-Cost, Effective Tool for Geoscience Applications** — Westoby et al. (2012). *Geomorphology*. [DOI](https://doi.org/10.1016/j.geomorph.2012.08.021)
+- **UAV Photogrammetry** — Eisenbeiß (2009). *ETH Zurich, PhD thesis*. [DOI](https://doi.org/10.3929/ETHZ-A-005939264)
+- **Unmanned Aerial Systems for Photogrammetry and Remote Sensing: A Review** — Colomina & Molina (2014). *ISPRS J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.isprsjprs.2014.02.013)
+- **Optimising UAV Topographic Surveys Processed with Structure-from-Motion: Ground Control Quality, Quantity and Bundle Adjustment** — James et al. (2017). *Geomorphology*. [DOI](https://doi.org/10.1016/j.geomorph.2016.11.021)
+- **Evaluating the Potential of Post-Processing Kinematic (PPK) Georeferencing for UAV-Based Structure-from-Motion (SfM) Photogrammetry and Surface Change Detection** — Zhang et al. (2019). *Earth Surface Dynamics*. [DOI](https://doi.org/10.5194/esurf-7-807-2019)
+- **Accuracy Assessment of Real-Time Kinematics (RTK) Measurements on Unmanned Aerial Vehicles (UAV) for Direct Geo-Referencing** — Ekaso et al. (2020). *Geo-spatial Information Science*. [DOI](https://doi.org/10.1080/10095020.2019.1710437)
+- **Optimization of Ground Control Point (GCP) Configuration for Unmanned Aerial Vehicle (UAV) Survey Using Structure from Motion (SfM)** — Villanueva & Blanco (2019). *ISPRS Archives*. [DOI](https://doi.org/10.5194/isprs-archives-xlii-4-w12-167-2019)
+- **Influences of the Ground Control Point (GCP) Configuration on the UAV-Derived Structure from Motion (SfM) in the Coastal Environment** — Luppichini et al. (2025). *Earth Science Informatics*. [DOI](https://doi.org/10.1007/s12145-024-01677-w)
+- **Enhancing Direct Georeferencing Using Real-Time Kinematic UAVs and Structure from Motion-Based Photogrammetry for Large-Scale Infrastructure** — Han & Han (2024). *Drones*. [DOI](https://doi.org/10.3390/drones8120736)
+- **Accuracy Assessment of Post‐processing Kinematic Georeferencing Based on Uncrewed Aerial Vehicle‐based Structures from Motion Multi‐view Stereo Photogrammetry** — Hayamizu & Nakata (2024). *Geographical Research*. [DOI](https://doi.org/10.1111/1745-5871.12624)
+- **UAV Photogrammetry Accuracy Assessment for Corridor Mapping Based on the Number and Distribution of Ground Control Points** — Ferrer-González et al. (2020). *Remote Sensing*. [DOI](https://doi.org/10.3390/rs12152447)
+- **PlanetScope** · An Evaluation of PlanetScope Images for 3D Reconstruction and Change Detection – Experimental Validations with Case Studies — Huang et al. (2022). *GIScience & Remote Sensing*. [DOI](https://doi.org/10.1080/15481603.2022.2060595) · [Ohio State article](https://engineering.osu.edu/news/2022/05/using-satellite-data-help-direct-response-natural-disasters)
 
----
+## 3. Learning in classical SfM
 
-## 3. Deep Learning as Module-Level Replacements
+### 3.1 Learned feature detection and matching
 
-### 3.1 DL Feature Detection and Matching
+- **TILDE: A Temporally Invariant Learned Detector** — Verdie et al. (2015). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2015.7299165) · [project](https://www.epfl.ch/labs/cvlab/research/descriptors-and-keypoints/research-tilde/) · [code](https://github.com/vcg-uvic/TILDE)
+- **Discriminative Learning of Deep Convolutional Feature Point Descriptors** — Simo-Serra et al. (2015). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2015.22)
+- **LIFT: Learned Invariant Feature Transform** — Yi et al. (2016). *ECCV*. [DOI](https://doi.org/10.1007/978-3-319-46466-4_28) · [code](https://github.com/cvlab-epfl/LIFT)
+- **SuperPoint: Self-Supervised Interest Point Detection and Description** — DeTone et al. (2018). *CVPR Workshops*. [DOI](https://doi.org/10.1109/cvprw.2018.00060) · [code](https://github.com/magicleap/SuperPointPretrainedNetwork)
+- **LF-Net: Learning Local Features from Images** — Ono et al. (2018). *NeurIPS*. [paper](https://papers.nips.cc/paper_files/paper/2018/hash/f5496252609c43eb8a3d147ab9b9c006-Abstract.html) · [code](https://github.com/vcg-uvic/lf-net-release)
+- **D2-Net: A Trainable CNN for Joint Description and Detection of Local Features** — Dusmanu et al. (2019). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2019.00828) · [code](https://github.com/mihaidusmanu/d2-net)
+- **R2D2: Reliable and Repeatable Detector and Descriptor** — Revaud et al. (2019). *NeurIPS*. [paper](https://papers.nips.cc/paper_files/paper/2019/hash/3198dfd0aef271d22f7bcddd6f12f5cb-Abstract.html) · [code](https://github.com/naver/r2d2)
+- **ASLFeat: Learning Local Features of Accurate Shape and Localization** — Luo et al. (2020). *CVPR*. [DOI](https://doi.org/10.1109/cvpr42600.2020.00662) · [code](https://github.com/lzx551402/ASLFeat)
+- **ALIKED: A Lighter Keypoint and Descriptor Extraction Network via Deformable Transformation** — Zhao et al. (2023). *IEEE TIM*. [DOI](https://doi.org/10.1109/tim.2023.3271000) · [code](https://github.com/Shiaoming/ALIKED)
+- **DISK: Learning Local Features with Policy Gradient** — Tyszkiewicz et al. (2020). *NeurIPS*. [paper](https://papers.nips.cc/paper/2020/hash/a42a596fc71e17828440030074d15e74-Abstract.html) · [code](https://github.com/cvlab-epfl/disk)
+- **XFeat: Accelerated Features for Lightweight Image Matching** — Potje et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.00259) · [code](https://github.com/verlab/accelerated_features)
+- **RDD: Robust Feature Detector and Descriptor Using Deformable Transformer** — Chen et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.00599) · [arXiv](https://arxiv.org/abs/2505.08013) · [project](https://xtcpete.github.io/rdd/) · [code](https://github.com/xtcpete/rdd) · [training data](https://huggingface.co/datasets/xtcpete/air_ground)
 
-#### Learned detectors and descriptors
+#### Matching with sparse features
 
-- **ImageNet classification with deep convolutional neural networks** — Krizhevsky, Sutskever, Hinton, 2012. *NeurIPS.* [[paper]](https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html)
-- **TILDE: A temporally invariant learned detector** — Verdie, Yi, Fua, Lepetit, 2015. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2015/html/Verdie_TILDE_A_Temporally_2015_CVPR_paper.html)
-- **Discriminative learning of deep convolutional feature point descriptors** — Simo-Serra, Trulls, Ferraz, Kokkinos, Fua, Moreno-Noguer, 2015. *ICCV.* [[paper]](https://openaccess.thecvf.com/content_iccv_2015/html/Simo-Serra_Discriminative_Learning_of_ICCV_2015_paper.html)
-- **LIFT: Learned invariant feature transform** — Yi, Trulls, Lepetit, Fua, 2016. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-319-46466-4_28) [[code]](https://github.com/cvlab-epfl/LIFT)
-- **SuperPoint: Self-supervised interest point detection and description** — DeTone, Malisiewicz, Rabinovich, 2018. *CVPR-W.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2018_workshops/w9/html/DeTone_SuperPoint_Self-Supervised_Interest_CVPR_2018_paper.html) [[code]](https://github.com/magicleap/SuperPointPretrainedNetwork)
-- **LF-Net: Learning local features from images** — Ono, Trulls, Fua, Yi, 2018. *NeurIPS.* [[paper]](https://papers.nips.cc/paper_files/paper/2018/hash/f5496252609c43eb8a3d147ab9b9c006-Abstract.html) [[code]](https://github.com/vcg-uvic/lf-net-release)
-- **D2-Net: A trainable CNN for joint description and detection of local features** — Dusmanu et al., 2019. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_CVPR_2019/html/Dusmanu_D2-Net_A_Trainable_CNN_for_Joint_Description_and_Detection_of_CVPR_2019_paper.html) [[code]](https://github.com/mihaidusmanu/d2-net)
-- **R2D2: Reliable and repeatable detector and descriptor** — Revaud, De Souza, Humenberger, Weinzaepfel, 2019. *NeurIPS.* [[paper]](https://papers.nips.cc/paper_files/paper/2019/hash/3198dfd0aef271d22f7bcddd6f12f5cb-Abstract.html) [[code]](https://github.com/naver/r2d2)
-- **ASLFeat: Learning local features of accurate shape and localization** — Luo et al., 2020. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_CVPR_2020/html/Luo_ASLFeat_Learning_Local_Features_of_Accurate_Shape_and_Localization_CVPR_2020_paper.html) [[code]](https://github.com/lzx551402/ASLFeat)
-- **ALIKE: Accurate and lightweight keypoint detection and descriptor extraction** — Zhao, Wu, Chen, Jia, Ding, Lu, Wang, 2022. *IEEE TMM.* [[paper]](https://doi.org/10.1109/TMM.2022.3155927) [[code]](https://github.com/Shiaoming/ALIKE)
-- **ALIKED: A lighter keypoint and descriptor extraction network via deformable transformation** — Zhao, Wu, Wang, Chen, Wang, Ma, 2023. *IEEE TIM.* [[paper]](https://doi.org/10.1109/TIM.2023.3271000) [[code]](https://github.com/Shiaoming/ALIKED)
-- **DISK: Learning local features with policy gradient** — Tyszkiewicz, Fua, Trulls, 2020. *NeurIPS.* [[paper]](https://papers.nips.cc/paper/2020/hash/a42a596fc71e17828440030074d15e74-Abstract.html) [[code]](https://github.com/cvlab-epfl/disk)
-- **XFeat: Accelerated features for lightweight image matching** — Potje, Cadar, Araujo, Martins, Nascimento, 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/Potje_XFeat_Accelerated_Features_for_Lightweight_Image_Matching_CVPR_2024_paper.html) [[code]](https://github.com/verlab/accelerated_features)
+- **SuperGlue: Learning Feature Matching with Graph Neural Networks** — Sarlin et al. (2020). *CVPR*. [DOI](https://doi.org/10.1109/cvpr42600.2020.00499) · [project](https://psarlin.com/superglue) · [code](https://github.com/magicleap/SuperGluePretrainedNetwork)
+- **LightGlue: Local Feature Matching at Light Speed** — Lindenberger et al. (2023). *ICCV*. [DOI](https://doi.org/10.1109/iccv51070.2023.01616) · [code](https://github.com/cvg/LightGlue) · [demo](https://huggingface.co/spaces/ETH-CVG/LightGlue)
+- **OmniGlue: Generalizable Feature Matching with Foundation Model Guidance** — Jiang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.01878) · [project](https://hwjiang1510.github.io/OmniGlue) · [code](https://github.com/google-research/omniglue)
 
-#### Learned matchers
+#### Dense and semi-dense matching
 
-- **SuperGlue: Learning feature matching with graph neural networks** — Sarlin, DeTone, Malisiewicz, Rabinovich, 2020. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_CVPR_2020/html/Sarlin_SuperGlue_Learning_Feature_Matching_With_Graph_Neural_Networks_CVPR_2020_paper.html) [[code]](https://github.com/magicleap/SuperGluePretrainedNetwork)
-- **LightGlue: Local feature matching at light speed** — Lindenberger, Sarlin, Pollefeys, 2023. *ICCV.* [[paper]](https://openaccess.thecvf.com/content/ICCV2023/html/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.html) [[code]](https://github.com/cvg/LightGlue)
-- **OmniGlue: Generalizable feature matching with foundation model guidance** — Jiang, Karpur, Cao, Iliopoulou, Araujo, 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/Jiang_OmniGlue_Generalizable_Feature_Matching_with_Foundation_Model_Guidance_CVPR_2024_paper.html) [[code]](https://github.com/google-research/omniglue)
+- **Neighbourhood Consensus Networks** — Rocco et al. (2018). *NeurIPS*. [paper](https://papers.nips.cc/paper_files/paper/2018/hash/8f7d807e1f53eff5f9efbe5cb81090fb-Abstract.html) · [project](https://www.di.ens.fr/willow/research/ncnet/) · [code](https://github.com/ignacio-rocco/ncnet)
+- **Efficient Neighbourhood Consensus Networks via Submanifold Sparse Convolutions** — Rocco et al. (2020). *ECCV*. [DOI](https://doi.org/10.1007/978-3-030-58545-7_35) · [code](https://github.com/ignacio-rocco/sparse-ncnet)
+- **DualRC-Net** · Dual-Resolution Correspondence Networks — Li et al. (2020). *NeurIPS*. [paper](https://papers.nips.cc/paper/2020/hash/c91591a8d461c2869b9f535ded3e213e-Abstract.html) · [project](https://dualrcnet.active.vision/) · [code](https://github.com/ActiveVisionLab/DualRC-Net)
+- **LoFTR: Detector-Free Local Feature Matching with Transformers** — Sun et al. (2021). *CVPR*. [DOI](https://doi.org/10.1109/cvpr46437.2021.00881) · [project](https://zju3dv.github.io/loftr/) · [code](https://github.com/zju3dv/LoFTR)
+- **QuadTree Attention for Vision Transformers** — Tang et al. (2022). *ICLR*. [paper](https://openreview.net/forum?id=fR-EnKWL_Zb) · [code](https://github.com/Tangshitao/QuadTreeAttention)
+- **ASpanFormer: Detector-Free Image Matching with Adaptive Span Transformer** — Chen et al. (2022). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-19824-3_2) · [project](https://aspanformer.github.io/) · [code](https://github.com/apple-aiml-research/ml-aspanformer)
+- **Efficient LoFTR: Semi-Dense Local Feature Matching with Sparse-like Speed** — Wang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.02047) · [project](https://zju3dv.github.io/efficientloftr) · [code](https://github.com/zju3dv/EfficientLoFTR)
+- **RoMa: Robust Dense Feature Matching** — Edstedt et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.01871) · [project](https://parskatt.github.io/RoMa/) · [code](https://github.com/Parskatt/RoMa)
+- **Attention Is All You Need** — Vaswani et al. (2017). *NeurIPS*. [paper](https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html) · [Tensor2Tensor](https://github.com/tensorflow/tensor2tensor)
 
-#### Detector-free matchers
+#### Reconstruction and visual disambiguation
 
-- **Neighbourhood consensus networks** — Rocco, Cimpoi, Arandjelović, Torii, Pajdla, Sivic, 2018. *NeurIPS.* [[paper]](https://papers.nips.cc/paper_files/paper/2018/hash/8f7d807e1f53eff5f9efbe5cb81090fb-Abstract.html) [[code]](https://github.com/ignacio-rocco/ncnet)
-- **Efficient neighbourhood consensus networks via submanifold sparse convolutions** — Rocco, Arandjelović, Sivic, 2020. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-030-58545-7_35) [[code]](https://github.com/ignacio-rocco/sparse-ncnet)
-- **Dual-resolution correspondence networks** — Li, Han, Rosa, Chen, Cai, Mikolajczyk, 2020. *NeurIPS.* [[paper]](https://papers.nips.cc/paper/2020/hash/c91591a8d461c2869b9f535ded3e213e-Abstract.html) [[code]](https://github.com/ActiveVisionLab/DualRC-Net)
-- **LoFTR: Detector-free local feature matching with transformers** — Sun, Shen, Wang, Bao, Zhou, 2021. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2021/html/Sun_LoFTR_Detector-Free_Local_Feature_Matching_With_Transformers_CVPR_2021_paper.html) [[code]](https://github.com/zju3dv/LoFTR)
-- **Quadtree attention for vision transformers** — Tang, Zhang, Liu, Yuille, 2022. *ICLR.* [[paper]](https://openreview.net/forum?id=fR-EnKWL_Zb) [[code]](https://github.com/Tangshitao/QuadtreeAttention)
-- **ASpanFormer: Detector-free image matching with adaptive span transformer** — Chen et al., 2022. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-031-19824-3_2) [[code]](https://github.com/apple/ml-aspanformer)
-- **Efficient LoFTR: Semi-dense local feature matching with sparse-like speed** — Wang, He, Liu, Chen, Zhou, 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/Wang_Efficient_LoFTR_Semi-Dense_Local_Feature_Matching_with_Sparse-Like_Speed_CVPR_2024_paper.html) [[code]](https://github.com/zju3dv/efficientloftr)
-- **RDD: Robust feature detector and descriptor using deformable transformer** — Chen, Luo, Hu, Quan, Tan, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2505.08013)
-- **RoMa: Robust dense feature matching** — Edstedt, Sun, Bökman, Wadenbäck, Felsberg, 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/Edstedt_RoMa_Robust_Dense_Feature_Matching_CVPR_2024_paper.html) [[code]](https://github.com/Parskatt/RoMa)
-- **Attention is all you need** — Vaswani et al., 2017. *NeurIPS.* [[paper]](https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)
+- **Detector-Free SfM** · Detector-Free Structure from Motion — He et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.02040) · [project](https://zju3dv.github.io/DetectorFreeSfM/) · [code](https://github.com/zju3dv/DetectorFreeSfM)
+- **Doppelgangers: Learning to Disambiguate Images of Similar Structures** — Cai et al. (2023). *ICCV*. [DOI](https://doi.org/10.1109/iccv51070.2023.00010) · [project](https://doppelgangers-3d.github.io/) · [code](https://github.com/RuojinCai/doppelgangers)
+- **Doppelgangers++: Improved Visual Disambiguation with Geometric 3D Features** — Xiangli et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.02530) · [arXiv](https://arxiv.org/abs/2412.05826) · [project](https://doppelgangers25.github.io/doppelgangers_plusplus/) · [code](https://github.com/doppelgangers25/doppelgangers-plusplus)
 
-#### DL-based SfM with learned features
-
-- **Detector-free structure from motion** — He, Pan, Shen, Li, Zhou, 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/He_Detector-Free_Structure_from_Motion_CVPR_2024_paper.html) [[code]](https://github.com/zju3dv/DetectorFreeSfM)
-- **Doppelgangers: Learning to disambiguate images of similar structures** — Cai, Lin, Xu, Li, Wang, Kanazawa, Snavely, 2023. *ICCV.* [[paper]](https://openaccess.thecvf.com/content/ICCV2023/html/Cai_Doppelgangers_Learning_to_Disambiguate_Images_of_Similar_Structures_ICCV_2023_paper.html) [[code]](https://github.com/RuojinCai/Doppelgangers)
-- **Doppelgangers++: Improved visual disambiguation with geometric 3D features** — Xiangli, Chen, Li, Snavely, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2412.05826)
-- **Image matching across wide baselines: From paper to practice** — Jin, Mishkin, Mishchuk, Matas, Fua, Yi, Trulls, 2021. *IJCV.* [[paper]](https://doi.org/10.1007/s11263-020-01385-0)
-
-### 3.2 DL Pose Estimation
+### 3.2 Pose estimation
 
 #### Absolute pose regression
 
-- **PoseNet: A convolutional network for real-time 6-DoF camera relocalization** — Kendall, Grimes, Cipolla, 2015. *ICCV.* [[paper]](https://openaccess.thecvf.com/content_iccv_2015/html/Kendall_PoseNet_A_Convolutional_ICCV_2015_paper.html) [[code]](https://github.com/alexgkendall/caffe-posenet)
-- **Modelling uncertainty in deep learning for camera relocalization** — Kendall & Cipolla, 2016. *ICRA.* [[paper]](https://doi.org/10.1109/ICRA.2016.7487679)
-- **Image-based localization using LSTMs for structured feature correlation** — Walch, Hazirbas, Leal-Taixé, Sattler, Hilsenbeck, Cremers, 2017. *ICCV.* [[paper]](https://openaccess.thecvf.com/content_iccv_2017/html/Walch_Image-Based_Localization_Using_ICCV_2017_paper.html)
-- **Geometry-aware learning of maps for camera localization** — Brahmbhatt, Gu, Kim, Hays, Kautz, 2018. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2018/html/Brahmbhatt_Geometry-Aware_Learning_of_CVPR_2018_paper.html) [[code]](https://github.com/NVlabs/geomapnet)
-- **Geometric loss functions for camera pose regression with deep learning** — Kendall & Cipolla, 2017. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2017/html/Kendall_Geometric_Loss_Functions_CVPR_2017_paper.html)
-- **Understanding the limitations of CNN-based absolute camera pose regression** — Sattler, Zhou, Pollefeys, Leal-Taixé, 2019. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_CVPR_2019/html/Sattler_Understanding_the_Limitations_of_CNN-Based_Absolute_Camera_Pose_Regression_CVPR_2019_paper.html)
+- **PoseNet: A Convolutional Network for Real-Time 6-DOF Camera Relocalization** — Kendall et al. (2015). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2015.336) · [arXiv](https://arxiv.org/abs/1505.07427) · [code](https://github.com/alexgkendall/caffe-posenet)
+- **Modelling Uncertainty in Deep Learning for Camera Relocalization** — Kendall & Cipolla (2016). *ICRA*. [DOI](https://doi.org/10.1109/icra.2016.7487679) · [arXiv](https://arxiv.org/abs/1509.05909)
+- **Image-Based Localization Using LSTMs for Structured Feature Correlation** — Walch et al. (2017). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2017.75) · [arXiv](https://arxiv.org/abs/1611.07890) · [TUM LSI data](https://github.com/NavVisResearch/NavVis-Indoor-Dataset)
+- **Geometry-Aware Learning of Maps for Camera Localization** — Brahmbhatt et al. (2018). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2018.00277) · [code](https://github.com/NVlabs/geomapnet)
+- **Geometric Loss Functions for Camera Pose Regression with Deep Learning** — Kendall & Cipolla (2017). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2017.694) · [arXiv](https://arxiv.org/abs/1704.00390)
+- **Understanding the Limitations of CNN-Based Absolute Camera Pose Regression** — Sattler et al. (2019). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2019.00342) · [code](https://github.com/tsattler/understanding_apr) · [data](https://github.com/tsattler/understanding_apr#datasets)
 
 #### Relative pose regression
 
-- **Relative camera pose estimation using convolutional neural networks** — Melekhov, Ylioinas, Kannala, Rahtu, 2017. *ACIVS.* [[paper]](https://doi.org/10.1007/978-3-319-70353-4_57)
-- **RPNet: An end-to-end network for relative camera pose estimation** — En, Lechervy, Jurie, 2018. *ECCV Workshops.* [[paper]](https://doi.org/10.1007/978-3-030-11009-3_46)
-- **RelPose: Predicting probabilistic relative rotation for single objects in the wild** — Zhang, Sun, Jampani, Jacobs, 2022. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-031-19769-7_35) [[project]](https://jasonyzhang.com/relpose/)
-- **RelPose++: Recovering 6D poses from sparse-view observations** — Lin, Jampani, Ramanan, Tulsiani, 2024. *3DV.* [[paper]](https://doi.org/10.1109/3DV62453.2024.00018) [[project]](https://amyxlase.github.io/relpose-plus-plus/)
+- **Relative Camera Pose Estimation Using Convolutional Neural Networks** — Melekhov et al. (2017). *ACIVS*. [DOI](https://doi.org/10.1007/978-3-319-70353-4_57)
+- **RPNet: An End-to-End Network for Relative Camera Pose Estimation** — En et al. (2019). *ECCV Workshops*. [DOI](https://doi.org/10.1007/978-3-030-11009-3_46) · [code](https://github.com/ensv/RPNet)
+- **RelPose: Predicting Probabilistic Relative Rotation for Single Objects in the Wild** — Zhang et al. (2022). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-19821-2_34) · [project](https://jasonyzhang.com/relpose/) · [code](https://github.com/jasonyzhang/relpose)
+- **RelPose++: Recovering 6D Poses from Sparse-View Observations** — Lin et al. (2024). *3DV*. [DOI](https://doi.org/10.1109/3dv62453.2024.00126) · [project](https://amyxlase.github.io/relpose-plus-plus/) · [code](https://github.com/amyxlase/relpose-plus-plus)
 
-#### Scene coordinate regression / learned SfM
+#### Scene coordinates and correspondence filtering
 
-- **Scene coordinate regression forests for camera relocalization in RGB-D images** — Shotton et al., 2013. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2013/html/Shotton_Scene_Coordinate_Regression_2013_CVPR_paper.html)
-- **Visual camera re-localization from RGB and RGB-D images using DSAC** — Brachmann & Rother, 2021. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/TPAMI.2021.3070754) [[code]](https://github.com/vislearn/dsacstar)
-- **Accelerated coordinate encoding: Learning to relocalize in minutes using RGB and poses** — Brachmann, Cavallari, Prisacariu, 2023. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2023/html/Brachmann_Accelerated_Coordinate_Encoding_Learning_To_Relocalize_in_Minutes_Using_RGB_CVPR_2023_paper.html) [[code]](https://github.com/nianticlabs/ace)
+- **7-Scenes** · Scene Coordinate Regression Forests for Camera Relocalization in RGB-D Images — Shotton et al. (2013). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2013.377) · [data](https://www.microsoft.com/en-us/research/project/rgb-d-dataset-7-scenes/)
+- **DSAC*** · Visual Camera Re-Localization from RGB and RGB-D Images Using DSAC — Brachmann & Rother (2021). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2021.3070754) · [code](https://github.com/vislearn/dsacstar)
+- **Accelerated Coordinate Encoding: Learning to Relocalize in Minutes Using RGB and Poses** — Brachmann et al. (2023). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52729.2023.00488) · [project](https://nianticlabs.github.io/ace) · [code](https://github.com/nianticlabs/ace)
+- **OANet** · Learning Two-View Correspondences and Geometry Using Order-Aware Network — Zhang et al. (2019). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2019.00594) · [code](https://github.com/zjhthu/OANet)
+- **CLNet** · Progressive Correspondence Pruning by Consensus Learning — Zhao et al. (2021). *ICCV*. [DOI](https://doi.org/10.1109/iccv48922.2021.00640) · [code](https://github.com/sailor-z/CLNet)
 
-#### Correspondence classifiers
+### 3.3 Hybrid SfM and learned priors
 
-- **Learning two-view correspondences and geometry using order-aware network** — Zhang et al., 2019. *ICCV.* [[paper]](https://openaccess.thecvf.com/content_ICCV_2019/html/Zhang_Learning_Two-View_Correspondences_and_Geometry_Using_Order-Aware_Network_ICCV_2019_paper.html) [[code]](https://github.com/zjhthu/OANet)
-- **Progressive correspondence pruning by consensus learning** — Zhao, Ge, Cai, Xu, Zhou, Wang, Wang, 2021. *ICCV.* [[paper]](https://openaccess.thecvf.com/content/ICCV2021/html/Zhao_Progressive_Correspondence_Pruning_by_Consensus_Learning_ICCV_2021_paper.html) [[code]](https://github.com/sailor-z/CLNet)
+- **PixSfM** · Pixel-Perfect Structure-from-Motion with Featuremetric Refinement — Lindenberger et al. (2021). *ICCV*. [DOI](https://doi.org/10.1109/iccv48922.2021.00593) · [code](https://github.com/cvg/pixel-perfect-sfm)
+- **MP-SfM: Monocular Surface Priors for Robust Structure-from-Motion** — Pataki et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.02039) · [arXiv](https://arxiv.org/abs/2504.20040) · [code](https://github.com/cvg/mpsfm)
+- **Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data** — Yang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.00987) · [project](https://depth-anything.github.io) · [code](https://github.com/LiheYoung/Depth-Anything)
+- **Depth Anything V2** — Yang et al. (2024). *NeurIPS*. [DOI](https://doi.org/10.52202/079017-0688) · [paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/26cfdcd8fe6fd75cc53e92963a656c58-Abstract-Conference.html) · [project](https://depth-anything-v2.github.io) · [code](https://github.com/DepthAnything/Depth-Anything-V2) · [DA-2K data](https://huggingface.co/datasets/depth-anything/DA-2K)
+- **Depth Anything 3: Recovering the Visual Space from Any Views** — Lin et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2511.10647) · [arXiv](https://arxiv.org/abs/2511.10647) · [project](https://depth-anything-3.github.io/) · [code](https://github.com/ByteDance-Seed/Depth-Anything-3) · [weights](https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE) · [demo](https://huggingface.co/spaces/depth-anything/Depth-Anything-3)
+- **Metric3D v2: A Versatile Monocular Geometric Foundation Model for Zero-Shot Metric Depth and Surface Normal Estimation** — Hu et al. (2024). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2024.3444912) · [project](https://jugghm.github.io/Metric3Dv2/) · [code](https://github.com/YvanYin/Metric3D) · [demo](https://huggingface.co/spaces/JUGGHM/Metric3D)
+- **DINOv2: Learning Robust Visual Features without Supervision** — Oquab et al. (2023). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2304.07193) · [arXiv](https://arxiv.org/abs/2304.07193) · [project](https://dinov2.metademolab.com) · [code](https://github.com/facebookresearch/dinov2)
 
-### 3.3 Hybrid SfM with Learned Priors
+## 4. End-to-end and feed-forward SfM
 
-- **Pixel-perfect structure-from-motion with featuremetric refinement** — Lindenberger, Sarlin, Larsson, Pollefeys, 2021. *ICCV.* [[paper]](https://openaccess.thecvf.com/content/ICCV2021/html/Lindenberger_Pixel-Perfect_Structure-From-Motion_With_Featuremetric_Refinement_ICCV_2021_paper.html) [[code]](https://github.com/cvg/pixel-perfect-sfm)
-- **MP-SfM: Monocular surface priors for robust structure-from-motion** — Pataki, Sarlin, Pollefeys, Larsson, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2504.20040) [[code]](https://github.com/cvg/mpsfm)
-- **Depth Anything: Unleashing the power of large-scale unlabeled data** — Yang et al., 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Data_CVPR_2024_paper.html) [[code]](https://github.com/LiheYoung/Depth-Anything)
-- **Depth Anything V2** — Yang et al., 2024. *NeurIPS.* [[paper]](https://papers.nips.cc/paper_files/paper/2024/hash/26cfdcd8fe6fd75fc53e92963a05c722-Abstract-Conference.html) [[code]](https://github.com/DepthAnything/Depth-Anything-V2)
-- **Metric3D v2: A versatile monocular geometric foundation model for zero-shot metric depth and surface normal estimation** — Hu et al., 2024. *IEEE TPAMI.* [[paper]](https://doi.org/10.1109/TPAMI.2024.3444912) [[code]](https://github.com/YvanYin/Metric3D)
-- **DINOv2: Learning robust visual features without supervision** — Oquab et al., 2023. [[arXiv]](https://arxiv.org/abs/2304.07193) [[code]](https://github.com/facebookresearch/dinov2)
+### 4.1 End-to-end differentiable SfM
 
----
+- **DeepSFM: Structure from Motion via Deep Bundle Adjustment** — Wei et al. (2020). *ECCV*. [DOI](https://doi.org/10.1007/978-3-030-58452-8_14) · [project](https://weixk2015.github.io/DeepSFM/) · [code](https://github.com/weixk2015/DeepSFM)
+- **VGGSfM** · Visual Geometry Grounded Deep Structure from Motion — Wang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.02049) · [project](https://vggsfm.github.io/) · [code](https://github.com/facebookresearch/vggsfm) · [models](https://huggingface.co/facebook/VGGSfM)
+- **FlowMap: High-Quality Camera Poses, Intrinsics, and Depth via Gradient Descent** — Smith et al. (2025). *3DV*. [DOI](https://doi.org/10.1109/3dv66043.2025.00041) · [arXiv](https://arxiv.org/abs/2404.15259) · [project](https://cameronosmith.github.io/flowmap/) · [code](https://github.com/dcharatan/flowmap)
+- **ACE0** · Scene Coordinate Reconstruction: Posing of Image Collections via Incremental Learning of a Relocalizer — Brachmann et al. (2024). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-72992-8_24) · [arXiv](https://arxiv.org/abs/2404.14351) · [project](https://nianticlabs.github.io/acezero/) · [code](https://github.com/nianticlabs/acezero)
+- **PoseDiffusion: Solving Pose Estimation via Diffusion-Aided Bundle Adjustment** — Wang et al. (2023). *ICCV*. [DOI](https://doi.org/10.1109/iccv51070.2023.00896) · [project](https://posediffusion.github.io/) · [code](https://github.com/facebookresearch/PoseDiffusion)
+- **Geometric deep SLAM** · Toward Geometric Deep SLAM — DeTone et al. (2017). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.1707.07410) · [arXiv](https://arxiv.org/abs/1707.07410)
 
-## 4. End-to-End and Feed-Forward SfM
+### 4.2 Feed-forward pointmap regression
 
-### 4.1 End-to-End Differentiable SfM
+For the numerical comparisons in the review, see the linked versions of VGGT (v1) and MapAnything (v3).
 
-- **DeepSFM: Structure from motion via deep bundle adjustment** — Wei, Liu, Wang, Liu, 2020. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-030-58452-8_14) [[code]](https://github.com/weixk2015/DeepSFM)
-- **VGGSfM: Visual geometry grounded deep structure from motion** — Wang, Karaev, Rupprecht, Novotny, 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/Wang_VGGSfM_Visual_Geometry_Grounded_Deep_Structure_From_Motion_CVPR_2024_paper.html) [[code]](https://github.com/facebookresearch/vggsfm)
-- **FlowMap: High-quality camera poses, intrinsics, and depth via gradient descent** — Smith et al., 2025. *3DV.* [[arXiv]](https://arxiv.org/abs/2404.15259) [[code]](https://github.com/dcharatan/flowmap) [[project]](https://cameronosmith.github.io/flowmap/)
-- **Scene coordinate reconstruction: Posing of image collections via incremental learning of a relocalizer** (ACE0) — Brachmann et al., 2024. *ECCV.* [[arXiv]](https://arxiv.org/abs/2404.14351) [[code]](https://github.com/nianticlabs/acezero) [[project]](https://nianticlabs.github.io/acezero/)
-- **PoseDiffusion: Solving pose estimation via diffusion-aided bundle adjustment** — Wang et al., 2023. *ICCV.* [[paper]](https://openaccess.thecvf.com/content/ICCV2023/html/Wang_PoseDiffusion_Solving_Pose_Estimation_via_Diffusion-Aided_Bundle_Adjustment_ICCV_2023_paper.html) [[code]](https://github.com/facebookresearch/PoseDiffusion)
+#### 4.2.1 The DUSt3R family
 
-### 4.2 DUSt3R Family
+- **DUSt3R: Geometric 3D Vision Made Easy** — Wang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.01956) · [code](https://github.com/naver/dust3r) · [training data](https://github.com/naver/dust3r#datasets)
+- **MASt3R** · Grounding Image Matching in 3D with MASt3R — Leroy et al. (2024). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-73220-1_5) · [code](https://github.com/naver/mast3r) · [demo](https://huggingface.co/spaces/naver/MASt3R)
+- **MASt3R-SfM: A Fully-Integrated Solution for Unconstrained Structure-from-Motion** — Duisterhof et al. (2025). *3DV*. [DOI](https://doi.org/10.1109/3dv66043.2025.00008) · [arXiv](https://arxiv.org/abs/2409.19152) · [code](https://github.com/naver/mast3r)
+- **Light3R-SfM: Towards Feed-Forward Structure-from-Motion** — Elflein et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.01563) · [arXiv](https://arxiv.org/abs/2501.14914) · [project](https://selflein.github.io/Light3R/)
+- **Spann3R** · 3D Reconstruction with Spatial Memory — Wang & Agapito (2025a). *3DV*. [DOI](https://doi.org/10.1109/3dv66043.2025.00013) · [arXiv](https://arxiv.org/abs/2408.16061) · [project](https://hengyiwang.github.io/projects/spanner) · [code](https://github.com/HengyiWang/spann3r)
+- **MUSt3R: Multi-View Network for Stereo 3D Reconstruction** — Cabon et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.00106) · [arXiv](https://arxiv.org/abs/2503.01661) · [code](https://github.com/naver/must3r)
+- **CUT3R** · Continuous 3D Perception Model with Persistent State — Wang et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.00983) · [arXiv](https://arxiv.org/abs/2501.12387) · [project](https://cut3r.github.io/) · [code](https://github.com/CUT3R/CUT3R)
+- **Fast3R: Towards 3D Reconstruction of 1000+ Images in One Forward Pass** — Yang et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/CVPR52734.2025.02042) · [arXiv](https://arxiv.org/abs/2501.13928) · [project](https://fast3r-3d.github.io/) · [code](https://github.com/facebookresearch/fast3r) · [weights](https://huggingface.co/jedyang97/Fast3R_ViT_Large_512/)
+- **Pow3R: Empowering Unconstrained 3D Reconstruction with Camera and Scene Priors** — Jang et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.00108) · [arXiv](https://arxiv.org/abs/2503.17316) · [code](https://github.com/naver/pow3r)
 
-#### Core pairwise pointmap regression
+#### 4.2.2 The VGGT family and related models
 
-- **DUSt3R: Geometric 3D vision made easy** — Wang, Leroy, Cabon, Chidlovskii, Revaud, 2024. *CVPR.* [[paper]](https://openaccess.thecvf.com/content/CVPR2024/html/Wang_DUSt3R_Geometric_3D_Vision_Made_Easy_CVPR_2024_paper.html) [[code]](https://github.com/naver/dust3r)
-- **Grounding image matching in 3D with MASt3R** — Leroy, Cabon, Revaud, 2024. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-031-72664-4_5) [[code]](https://github.com/naver/mast3r)
+- **VGGT: Visual Geometry Grounded Transformer** — Wang et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2503.11651) · [arXiv v1](https://arxiv.org/abs/2503.11651v1) · [project](https://vgg-t.github.io/) · [code](https://github.com/facebookresearch/vggt) · [models](https://huggingface.co/facebook/VGGT-1B)
+- **VGGT-Ω** — Wang et al. (2026). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2605.15195) · [arXiv](https://arxiv.org/abs/2605.15195) · [project](https://vggt-omega.github.io/) · [code](https://github.com/facebookresearch/vggt-omega) · [models](https://huggingface.co/facebook/VGGT-Omega) · [demo](https://huggingface.co/spaces/facebook/vggt-omega)
+- **VGG-T3: Offline Feed-Forward 3D Reconstruction at Scale** — Elflein et al. (2026). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2602.23361) · [arXiv v1](https://arxiv.org/abs/2602.23361v1) · [project](https://research.nvidia.com/labs/dvl/projects/vgg-ttt/) · [code](https://github.com/nv-dvl/vgg-ttt) · [models](https://huggingface.co/nvidia/vgg-ttt)
+- **FastVGGT: Training-Free Acceleration of Visual Geometry Transformer** — Shen et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2509.02560) · [arXiv](https://arxiv.org/abs/2509.02560) · [project](https://mystorm16.github.io/fastvggt/) · [code](https://github.com/mystorm16/FastVGGT)
+- **Faster VGGT with Block-Sparse Global Attention** — Wang et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2509.07120) · [arXiv v1](https://arxiv.org/abs/2509.07120v1) · [project](https://brianwang00001.github.io/sparse-vggt/) · [code](https://github.com/brianwang00001/sparse-vggt)
+- **VGGT-Long: Chunk It, Loop It, Align It – Pushing VGGT’s Limits on Kilometer-Scale Long RGB Sequences** — Deng et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2507.16443) · [arXiv](https://arxiv.org/abs/2507.16443) · [code](https://github.com/DengKaiCQ/VGGT-Long)
+- **π³: Permutation-Equivariant Visual Geometry Learning** — Wang et al. (2026). *ICLR*. [paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/11a09e0aaa74867c6b0719c639fc09f8-Abstract-Conference.html) · [project](https://yyfz.github.io/pi3/) · [code](https://github.com/yyfz/Pi3)
+- **MapAnything: Universal Feed-Forward Metric 3D Reconstruction** — Keetha et al. (2026). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2509.13414) · [arXiv v3](https://arxiv.org/abs/2509.13414v3) · [project](https://map-anything.github.io/) · [code](https://github.com/facebookresearch/map-anything) · [data preparation](https://github.com/facebookresearch/map-anything#data-processing-for-training--benchmarking) · [demo](https://huggingface.co/spaces/facebook/map-anything)
+- **AMB3R: Accurate Feed-Forward Metric-Scale 3D Reconstruction with Backend** — Wang & Agapito (2025b). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2511.20343) · [arXiv](https://arxiv.org/abs/2511.20343) · [project](https://hengyiwang.github.io/projects/amber) · [code](https://github.com/HengyiWang/amb3r)
 
-#### Scalable SfM on top of MASt3R
+#### Dynamic scenes and SLAM
 
-- **MASt3R-SfM: A fully-integrated solution for unconstrained structure-from-motion** — Duisterhof, Zust, Weinzaepfel, Leroy, Cabon, Revaud, 2025. *3DV.* [[arXiv]](https://arxiv.org/abs/2409.19152) [[code]](https://github.com/naver/mast3r)
-- **Light3R-SfM: Towards feed-forward structure-from-motion** — Elflein, Agostinho, Leal-Taixé, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2501.14914) [[project]](https://selflein.github.io/Light3R/)
+- **MonST3R: A Simple Approach for Estimating Geometry in the Presence of Motion** — Zhang et al. (2024). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2410.03825) · [arXiv](https://arxiv.org/abs/2410.03825) · [project](https://monst3r-project.github.io/) · [code](https://github.com/Junyi42/monst3r)
+- **MV-DUSt3R+: Single-Stage Scene Reconstruction from Sparse Views in 2 Seconds** — Tang et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.00498) · [arXiv](https://arxiv.org/abs/2412.06974) · [project](https://mv-dust3rp.github.io/) · [code](https://github.com/facebookresearch/mvdust3r)
+- **MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors** — Murai et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.01556) · [arXiv](https://arxiv.org/abs/2412.12392) · [project](https://edexheim.github.io/mast3r-slam/) · [code](https://github.com/rmurai0610/MASt3R-SLAM)
+- **SLAM3R: Real-Time Dense Scene Reconstruction from Monocular RGB Videos** — Liu et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.01552) · [arXiv](https://arxiv.org/abs/2412.09401) · [code](https://github.com/PKU-VCL-3DV/SLAM3R) · [I2P weights](https://huggingface.co/siyan824/slam3r_i2p) · [L2W weights](https://huggingface.co/siyan824/slam3r_l2w)
 
-#### Memory-based and incremental variants
+## 5. Benchmarks and evaluation
 
-- **3D reconstruction with spatial memory** (Spann3R) — Wang & Agapito, 2025. *3DV.* [[arXiv]](https://arxiv.org/abs/2408.16061) [[code]](https://github.com/HengyiWang/spann3r) [[project]](https://hengyiwang.github.io/projects/spanner)
-- **MUSt3R: Multi-view network for stereo 3D reconstruction** — Cabon, Stoffl, Leroy, Revaud, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2503.01661) [[code]](https://github.com/naver/must3r)
-- **Continuous 3D perception model with persistent state** (CUT3R) — Wang, Zhang, Holynski, Efros, Kanazawa, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2501.12387) [[code]](https://github.com/CUT3R/CUT3R) [[project]](https://cut3r.github.io/)
-- **Fast3R: Towards 3D reconstruction of 1000+ images in one forward pass** — Yang et al., 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2501.13928) [[code]](https://github.com/facebookresearch/fast3r) [[project]](https://fast3r-3d.github.io/)
+### Photogrammetric and UAV benchmarks
 
-#### Auxiliary-input and pose-conditioned variants
+Table 4 covers aerial and UAV datasets. The two Dublin entries describe the original survey and the annotated point cloud.
 
-- **Pow3R: Empowering unconstrained 3D reconstruction with camera and scene priors** — Jang, Weinzaepfel, Leroy, Agapito, Revaud, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2503.17316)
+- **UseGeo – A UAV-Based Multi-Sensor Dataset for Geospatial Research** — Nex et al. (2024). *ISPRS Open J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.ophoto.2024.100070) · [project](https://usegeo.fbk.eu/) · [data](https://usegeo.fbk.eu/data) · [data index](https://github.com/3DOM-FBK/UseGeo)
+- **ISPRS Multi-Platform** · ISPRS Benchmark for Multi-Platform Photogrammetry — Nex et al. (2015). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprsannals-ii-3-w4-135-2015) · [project](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/default.aspx) · [orientation data](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/download-data-io.aspx) · [dense matching data](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/download-data-dim.aspx)
+- **ISPRS multi-platform** · Benchmarking High Density Image Matching for Oblique Airborne Imagery — Cavegn et al. (2014). *ISPRS Archives*. [DOI](https://doi.org/10.5194/isprsarchives-XL-3-45-2014) · [project](https://ifpwww.ifp.uni-stuttgart.de/ISPRS-EuroSDR/ImageMatching/default.aspx)
+- **ISPRS Vaihingen** · The ISPRS Benchmark on Urban Object Classification and 3D Building Reconstruction — Rottensteiner et al. (2012). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprsannals-I-3-293-2012) · [project](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/default.aspx) · [data](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/detection-and-reconstruction.aspx)
+- **Dublin aerial survey** · 2015 Aerial Laser and Photogrammetry Survey of Dublin City Collection Record — Laefer et al. (2017). *New York University*. [DOI](https://doi.org/10.17609/N8MQ0N) · [survey data](https://ultraviolet.library.nyu.edu/records/aqjnq-6c976)
+- **DublinCity: Annotated LiDAR Point Cloud and Its Applications** — Zolanvari et al. (2019). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.1909.03613) · [arXiv](https://arxiv.org/abs/1909.03613) · [archived dataset description](https://web.archive.org/web/20260512095307/https://v-sense.scss.tcd.ie/dublincity/) — The NYU survey provides the raw point cloud. The archive describes the labels, but the labelled files may be unavailable.
+- **GauU-Scene: A Scene Reconstruction Benchmark on Large Scale 3D Reconstruction Dataset Using Gaussian Splatting** — Xiong et al. (2024). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2401.14032) · [arXiv](https://arxiv.org/abs/2401.14032) · [data access](https://saliteta.github.io/CUHKSZ_SMBU/) · [alignment code](https://github.com/saliteta/lidar_SfM_alignment) — See the project page for access instructions.
+- **UAVScenes: A Multi-Modal Dataset for UAVs** — Wang et al. (2025). *ICCV*. [DOI](https://doi.org/10.1109/iccv51701.2025.02688) · [arXiv](https://arxiv.org/abs/2507.22412) · [code](https://github.com/sijieaaa/UAVScenes) · [data subset](https://huggingface.co/datasets/sijieaaa/UAVScenes) · [all downloads](https://github.com/sijieaaa/UAVScenes#download)
 
-### 4.3 VGGT Family and Related
+### Computer vision benchmarks
 
-#### Core parallel transformer
+Table 5 compares the following benchmarks. For 7-Scenes, see [scene coordinates and correspondence filtering](#scene-coordinates-and-correspondence-filtering).
 
-- **VGGT: Visual Geometry Grounded Transformer** — Wang, Chen, Karaev, Vedaldi, Rupprecht, Novotny, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2503.11651) [[code]](https://github.com/facebookresearch/vggt)
+- **CO3D / CO3Dv2** · Common Objects in 3D: Large-Scale Learning and Evaluation of Real-Life 3D Category Reconstruction — Reizenstein et al. (2021). *ICCV*. [DOI](https://doi.org/10.1109/iccv48922.2021.01072) · [tools](https://github.com/facebookresearch/co3d) · [data](https://github.com/facebookresearch/co3d#download-the-dataset)
+- **ScanNet: Richly-Annotated 3D Reconstructions of Indoor Scenes** — Dai et al. (2017). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2017.261) · [code](https://github.com/ScanNet/ScanNet) · [data](http://www.scan-net.org/)
+- **ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes** — Yeshwanth et al. (2023). *ICCV*. [DOI](https://doi.org/10.1109/iccv51070.2023.00008) · [code](https://github.com/scannetpp/scannetpp) · [data](https://kaldir.vc.in.tum.de/scannetpp/)
+- **MegaDepth: Learning Single-View Depth Prediction from Internet Photos** — Li & Snavely (2018). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2018.00218) · [code](https://github.com/zhengqili/MegaDepth) · [data](https://www.cs.cornell.edu/projects/megadepth/)
+- **ETH3D** · A Multi-View Stereo Benchmark with High-Resolution Images and Multi-Camera Videos — Schöps et al. (2017). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2017.272) · [data](https://www.eth3d.net/datasets)
+- **IMC Phototourism** · Image Matching across Wide Baselines: From Paper to Practice — Jin et al. (2021). *IJCV*. [DOI](https://doi.org/10.1007/s11263-020-01385-0) · [code](https://github.com/ubc-vision/image-matching-benchmark) · [IMC data](https://www.cs.ubc.ca/research/image-matching-challenge/current/data/)
+- **Tanks and Temples: Benchmarking Large-Scale Scene Reconstruction** — Knapitsch et al. (2017). *ACM TOG*. [DOI](https://doi.org/10.1145/3072959.3073599) · [code](https://github.com/isl-org/TanksAndTemples) · [data](https://www.tanksandtemples.org/download/)
+- **DTU** · Large Scale Multi-View Stereopsis Evaluation — Jensen et al. (2014). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2014.59) · [data](https://roboimagedata.compute.dtu.dk/)
+- **DTU** · Large-Scale Data for Multiple-View Stereopsis — Aanæs et al. (2016). *IJCV*. [DOI](https://doi.org/10.1007/s11263-016-0902-9) · [data](https://roboimagedata.compute.dtu.dk/)
+- **Map-Free Visual Relocalization: Metric Pose Relative to a Single Image** — Arnold et al. (2022). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-19769-7_40) · [project](https://nianticspatial.com/research/map-free) · [code](https://github.com/nianticlabs/map-free-reloc) · [data](https://nianticspatial.com/research/map-free/dataset)
 
-#### Acceleration and scaling
+### Additional datasets for reconstruction and view synthesis
 
-- **VGG-T³: Offline feed-forward 3D reconstruction at scale** — Elflein et al., 2026. [[arXiv]](https://arxiv.org/abs/2602.23361) [[project]](https://research.nvidia.com/labs/dvl/projects/vgg-ttt/)
-- **FastVGGT: Training-free acceleration of visual geometry transformer** — Shen et al., 2025. [[arXiv]](https://arxiv.org/abs/2509.02560) [[code]](https://github.com/mystorm16/FastVGGT)
-- **Faster VGGT with block-sparse global attention** — Schmidt et al., 2025. [[arXiv]](https://arxiv.org/abs/2509.07120)
-- **VGGT-Long: Chunk it, Loop it, Align it — Pushing VGGT's Limits on Kilometer-scale Long RGB Sequences** — Deng, Ti, Xu, Yang, Xie, 2025. [[arXiv]](https://arxiv.org/abs/2507.16443) [[code]](https://github.com/DengKaiCQ/VGGT-Long)
+- **Sintel** · A Naturalistic Open Source Movie for Optical Flow Evaluation — Butler et al. (2012). *ECCV*. [DOI](https://doi.org/10.1007/978-3-642-33783-3_44) · [data](https://sintel.is.tue.mpg.de/)
+- **RealEstate10K** · Stereo Magnification: Learning View Synthesis Using Multiplane Images — Zhou et al. (2018). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.1805.09817) · [arXiv](https://arxiv.org/abs/1805.09817) · [project](https://people.eecs.berkeley.edu/~tinghuiz/projects/mpi/) · [code](https://github.com/google/stereo-magnification) · [data](https://google.github.io/realestate10k/download.html)
+- **AerialMegaDepth: Learning Aerial-Ground Reconstruction and View Synthesis** — Vuong et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.02019) · [arXiv](https://arxiv.org/abs/2504.13157) · [project](https://aerial-megadepth.github.io/) · [code](https://github.com/kvuong2711/aerial-megadepth) · [data](https://huggingface.co/datasets/kvuong2711/aerialmegadepth)
+- **Olbedo: An Albedo and Shading Aerial Dataset for Large-Scale Outdoor Environments** — Song et al. (2026). *CVPR*. [paper](https://openaccess.thecvf.com/content/CVPR2026/html/Song_Olbedo_An_Albedo_and_Shading_Aerial_Dataset_for_Large-Scale_Outdoor_CVPR_2026_paper.html) · [arXiv](https://arxiv.org/abs/2602.22025) · [project](https://gdaosu.github.io/olbedo/) · [code](https://github.com/GDAOSU/Olbedo) · [data](https://huggingface.co/datasets/GDAOSU/Olbedo) · [models](https://huggingface.co/GDAOSU/Olbedo) · [demo](https://huggingface.co/spaces/GDAOSU/olbedo)
 
-#### Permutation-equivariant and factored variants
+### Accuracy assessment and aerial reconstruction
 
-- **π³: Scalable Permutation-Equivariant Visual Geometry Learning** — Wang et al., 2025. *ICLR 2026.* [[arXiv]](https://arxiv.org/abs/2507.13347) [[code]](https://github.com/yyfz/Pi3)
-- **MapAnything: Universal Feed-Forward Metric 3D Reconstruction** — Keetha et al., 2026. *3DV.* [[arXiv]](https://arxiv.org/abs/2509.13414) [[code]](https://github.com/facebookresearch/map-anything) [[project]](https://map-anything.github.io/)
-- **AMB3R: Accurate Feed-forward Metric-scale 3D Reconstruction with Backend** — Wang & Agapito, 2025. [[arXiv]](https://arxiv.org/abs/2511.20343) [[project]](https://hengyiwang.github.io/projects/amber)
+- **ASPRS Positional Accuracy Standards for Digital Geospatial Data, Edition 2, Version 2** — ASPRS (2024). *ASPRS*. [DOI](https://doi.org/10.14358/ASPRS.PAS.2024)
+- **An Evaluation of DUSt3R/MASt3R/VGGT 3D Reconstruction on Photogrammetric Aerial Blocks** — Wu et al. (2025). *Geo-spatial Information Science*. [DOI](https://doi.org/10.1080/10095020.2025.2597491) · [data](https://usegeo.fbk.eu/data)
+- **Surveys on Feed-Forward 3R Methods for High-Resolution Photogrammetric Images via Image Divide-and-Conquer Strategy** — Shen et al. (2025). *ISPRS Archives*. [DOI](https://doi.org/10.5194/isprs-archives-XLVIII-1-W5-2025-109-2025)
+- **Assessing the Reconstruction Potential of 3D Vision Foundation Models for Oblique Photogrammetry** — Wang et al. (2026). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprs-annals-XI-2-2026-821-2026)
+- **Multi-Sensor Verification of Rapid UAV Bridge Reconstruction: Onboard RTK and Laser Ranging Expose a Depth-Scale Bias Hidden by Image Consistency** — Chen et al. (2026). *Sensors*. [DOI](https://doi.org/10.3390/s26237558) · [code and results](https://github.com/AYYCIAL/bridgerecon) · [data statement](https://github.com/AYYCIAL/bridgerecon#data-availability) — The original UAV images require permission.
 
-### 4.4 Dynamic and SLAM Variants
+## 6. Photogrammetric practice
 
-- **MonST3R: A simple approach for estimating geometry in the presence of motion** — Zhang et al., 2024. [[arXiv]](https://arxiv.org/abs/2410.03825) [[code]](https://github.com/Junyi42/monst3r) [[project]](https://monst3r-project.github.io/)
-- **MV-DUSt3R+: Single-stage scene reconstruction from sparse views in 2 seconds** — Tang et al., 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2412.06974) [[code]](https://github.com/facebookresearch/mvdust3r) [[project]](https://mv-dust3rp.github.io/)
-- **MASt3R-SLAM: Real-time dense SLAM with 3D reconstruction priors** — Murai, Dexheimer, Davison, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2412.12392) [[code]](https://github.com/rmurai0610/MASt3R-SLAM) [[project]](https://edexheim.github.io/mast3r-slam/)
-- **SLAM3R: Real-time dense scene reconstruction from monocular RGB videos** — Liu et al., 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2412.09401) [[code]](https://github.com/PKU-VCL-3DV/SLAM3R)
+### Feature matching across viewpoints
 
----
+- **Analysis of LightGlue Matching for Robust TIN-Based UAV Image Mosaicking** — Kim et al. (2025). *Remote Sensing*. [DOI](https://doi.org/10.3390/rs17223767)
+- **To Glue or Not to Glue? Classical vs Learned Image Matching for Mobile Mapping Cameras to Textured Semantic 3D Building Models** — Gaisbauer et al. (2025). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprs-annals-x-1-w2-2025-35-2025) · [code](https://github.com/simBauer/To_Glue_or_not_to_Glue)
+- **Aerial-Ground Image Feature Matching via 3D Gaussian Splatting-Based Intermediate View Rendering** — Yu et al. (2026). *Geo-spatial Information Science*. [DOI](https://doi.org/10.1080/10095020.2026.2658226) · [datasets](https://github.com/saedrna/RenderMatch#dataset)
 
-## 5. Benchmark Datasets
+### Applications and sensor integration
 
-### 5.1 Photogrammetric Benchmarks
+- **TSC-Net: A Roadside Tree Structure Parameter Computation Network Using Street-View Images** — Long et al. (2026). *Geo-spatial Information Science*. [DOI](https://doi.org/10.1080/10095020.2026.2626665) · [code](https://github.com/WHU-USI3DV/TSC-Net) · [test data](https://github.com/WHU-USI3DV/TSC-Net#-datasets)
+- **Real-Time Visual–Inertial Indoor 3D Reconstruction with Inertial Token Injection and Topology-Guided Elastic Correction for Artifact Suppression** — Zhao et al. (2026). *Geo-spatial Information Science*. [DOI](https://doi.org/10.1080/10095020.2026.2740400)
+- **MASt3R-Fusion: Integrating Feed-Forward Visual Model with IMU, GNSS for High-Functionality SLAM** — Zhou et al. (2026). *ISPRS J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.isprsjprs.2026.06.022) · [code](https://github.com/GREAT-WHU/MASt3R-Fusion) · [Wuhan data](https://github.com/GREAT-WHU/MASt3R-Fusion#run-on-wuhan-dataset-v--i--g)
 
-- **UseGeo — A UAV-based multi-sensor dataset for geospatial research** — Nex et al., 2024. *ISPRS Open J.* [[paper]](https://doi.org/10.1016/j.ophoto.2024.100070) [[site]](https://usergeo.eu/)
-- **ISPRS benchmark for multi-platform photogrammetry** — Nex, Gerke, Remondino, Przybilla, Bäumker, Zurhorst, 2015. *ISPRS Annals.* [[paper]](https://doi.org/10.5194/isprsannals-II-3-W4-135-2015)
-- **Benchmarking high density image matching for oblique airborne imagery** — Cavegn, Haala, Nebiker, Rothermel, Tutzauer, 2014. *ISPRS Archives.* [[paper]](https://doi.org/10.5194/isprsarchives-XL-3-45-2014)
-- **The ISPRS benchmark on urban object classification and 3D building reconstruction** — Rottensteiner et al., 2012. *ISPRS Annals.* [[paper]](https://doi.org/10.5194/isprsannals-I-3-293-2012) [[site]](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/default.aspx)
-- **DublinCity: Annotated LiDAR point cloud and its applications** — Zolanvari et al., 2019. *BMVC.* [[arXiv]](https://arxiv.org/abs/1909.03613) [[site]](https://v-sense.scss.tcd.ie/DublinCity/)
-- **2015 aerial laser and photogrammetry survey of Dublin city collection record** — Laefer et al., 2017. [[site]](https://geo.nyu.edu/catalog/nyu-2451-38684)
-- **The Hessigheim 3D (H3D) benchmark on semantic segmentation of high-resolution 3D point clouds and textured meshes from UAV LiDAR and Multi-View-Stereo** — Kölle et al., 2021. *ISPRS Open J.* [[paper]](https://doi.org/10.1016/j.ophoto.2021.100001) [[site]](https://ifpwww.ifp.uni-stuttgart.de/benchmark/hessigheim/default.aspx)
-- **GauU-scene: A scene reconstruction benchmark on large scale 3D reconstruction dataset using Gaussian splatting** — Xiong, Li, Li, 2024. [[arXiv]](https://arxiv.org/abs/2401.14032) [[code]](https://github.com/GauU-Scene/Gauu-Scene-Dataset)
-- **UAVScenes: A multi-modal dataset for UAVs** — Wang et al., 2025. *ICCV.* [[arXiv]](https://arxiv.org/abs/2507.22412) [[code]](https://github.com/sijieaaa/UAVScenes)
-- **Depth estimation and 3D reconstruction from UAV-borne imagery: Evaluation on the UseGeo dataset** — Hermann et al., 2024. *ISPRS Open J.* [[paper]](https://doi.org/10.1016/j.ophoto.2024.100065)
-- **Benchmarking the extraction of 3D geometry from UAV images with deep learning methods** — Nex et al., 2023. *ISPRS Archives.* [[paper]](https://doi.org/10.5194/isprs-archives-XLVIII-1-W3-2023-123-2023)
-- **AerialMegaDepth: Learning aerial-ground reconstruction and view synthesis** — Vuong, Khatri, Qin, Kanazawa, 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2504.13157) [[code]](https://github.com/kvuong2711/aerial-megadepth) [[project]](https://aerial-megadepth.github.io/)
+## 7. Future research directions
 
-### 5.2 Computer Vision Benchmarks
+### High-resolution processing and uncertainty quantification
 
-- **Common objects in 3D: Large-scale learning and evaluation of real-life 3D category reconstruction** (CO3D) — Reizenstein, Shapovalov, Henzler, Sbordone, Labatut, Novotny, 2021. *ICCV.* [[paper]](https://openaccess.thecvf.com/content/ICCV2021/html/Reizenstein_Common_Objects_in_3D_Large-Scale_Learning_and_Evaluation_of_Real-Life_ICCV_2021_paper.html) [[code]](https://github.com/facebookresearch/co3d)
-- **ScanNet: Richly-annotated 3D reconstructions of indoor scenes** — Dai et al., 2017. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2017/html/Dai_ScanNet_Richly-Annotated_3D_CVPR_2017_paper.html) [[site]](http://www.scan-net.org/)
-- **ScanNet++: A high-fidelity dataset of 3D indoor scenes** — Yeshwanth, Liu, Nießner, Dai, 2023. *ICCV.* [[paper]](https://openaccess.thecvf.com/content/ICCV2023/html/Yeshwanth_ScanNet_A_High-Fidelity_Dataset_of_3D_Indoor_Scenes_ICCV_2023_paper.html) [[site]](https://kaldir.vc.in.tum.de/scannetpp/)
-- **MegaDepth: Learning single-view depth prediction from internet photos** — Li & Snavely, 2018. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2018/html/Li_MegaDepth_Learning_Single-View_CVPR_2018_paper.html) [[site]](https://www.cs.cornell.edu/projects/megadepth/)
-- **A multi-view stereo benchmark with high-resolution images and multi-camera videos** (ETH3D) — Schöps et al., 2017. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2017/html/Schops_A_Multi-View_Stereo_CVPR_2017_paper.html) [[site]](https://www.eth3d.net/)
-- **Tanks and Temples: Benchmarking large-scale scene reconstruction** — Knapitsch, Park, Zhou, Koltun, 2017. *ACM TOG.* [[paper]](https://doi.org/10.1145/3072959.3073599) [[site]](https://www.tanksandtemples.org/)
-- **Large scale multi-view stereopsis evaluation** (DTU) — Jensen et al., 2014. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2014/html/Jensen_Large_Scale_Multi-view_2014_CVPR_paper.html) [[site]](https://roboimagedata.compute.dtu.dk/)
-- **Large-scale data for multiple-view stereopsis** (DTU extended) — Aanæs et al., 2016. *IJCV.* [[paper]](https://doi.org/10.1007/s11263-016-0902-9)
-- **Map-free visual relocalization: Metric pose relative to a single image** — Arnold et al., 2022. *ECCV.* [[paper]](https://doi.org/10.1007/978-3-031-20047-2_40) [[code]](https://github.com/nianticlabs/map-free-reloc) [[site]](https://research.nianticlabs.com/mapfree-reloc-benchmark)
+- **Real-Time Bundle Adjustment for Ultra-High-Resolution UAV Imagery Using Adaptive Patch-Based Feature Tracking** — Iz et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2511.06152) · [arXiv](https://arxiv.org/abs/2511.06152)
+- **A Critical Analysis of Internal Reliability for Uncertainty Quantification of Dense Image Matching in Multi-View Stereo** — Huang & Qin (2023). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprs-annals-X-1-W1-2023-517-2023)
+- **Uncertainty Estimation for Photogrammetric Point Clouds of UAV Imagery** — Huang & Qin (2025). *ISPRS Archives*. [DOI](https://doi.org/10.5194/isprs-archives-xlviii-g-2025-657-2025)
+- **Error propagation** · Uncertainty Quantification Framework for Aerial and UAV Photogrammetry through Error Propagation — Huang & Qin (2026b). *ISPRS J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.isprsjprs.2026.04.047) · [Python code](https://github.com/GDAOSU/UncertaintyQuantification) · [UseGeo data](https://usegeo.fbk.eu/data) · [examples](https://github.com/GDAOSU/UncertaintyQuantification#-examples) · [Dortmund data](https://github.com/3DOM-FBK/NeRFBK)
 
----
+### Evaluation across flight altitudes
 
-## 6. Open-Source SfM Pipelines
-
-| Name | Approach | License | Code |
-|------|----------|---------|------|
-| **COLMAP** | Incremental + global (via GLOMAP) | BSD-3 | [colmap/colmap](https://github.com/colmap/colmap) |
-| **GLOMAP** | Global | BSD-3 | [colmap/glomap](https://github.com/colmap/glomap) |
-| **OpenMVG** | Incremental + global | MPL-2.0 | [openMVG/openMVG](https://github.com/openMVG/openMVG) |
-| **Meshroom (AliceVision)** | Incremental (GUI) | MPL-2.0 | [alicevision/Meshroom](https://github.com/alicevision/Meshroom) |
-| **OpenDroneMap (ODM)** | Incremental | AGPL-3.0 | [OpenDroneMap/ODM](https://github.com/OpenDroneMap/ODM) |
-| **OpenSfM** | Incremental | BSD-2 | [mapillary/OpenSfM](https://github.com/mapillary/OpenSfM) |
-| **MicMac** | Incremental | CeCILL-B | [micmacIGN/micmac](https://github.com/micmacIGN/micmac) |
-
-Key papers:
-
-- **Structure-from-motion revisited** — Schönberger & Frahm, 2016. *CVPR.* [[paper]](https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html) [[code]](https://github.com/colmap/colmap)
-- **OpenMVG: Open Multiple View Geometry** — Moulon, Monasse, Perrot, Marlet, 2017. *RRPR.* [[paper]](https://doi.org/10.1007/978-3-319-56414-2_5) [[code]](https://github.com/openMVG/openMVG)
-- **AliceVision Meshroom: An open-source 3D reconstruction pipeline** — Griwodz et al., 2021. *ACM MMSys.* [[paper]](https://doi.org/10.1145/3458305.3478443) [[code]](https://github.com/alicevision/Meshroom)
-- **MicMac — a free, open-source solution for photogrammetry** — Rupnik, Daakir, Pierrot-Deseilligny, 2017. *Open Geospatial Data, Software and Standards.* [[paper]](https://doi.org/10.1186/s40965-017-0027-2) [[code]](https://github.com/micmacIGN/micmac)
-- **ODM — A command line toolkit to generate maps, point clouds, 3D models and DEMs from drone, balloon or kite images** — OpenDroneMap Authors, 2020. [[code]](https://github.com/OpenDroneMap/ODM)
-- **OpenSfM — An open source Structure from Motion library** — Mapillary, 2014. [[code]](https://github.com/mapillary/OpenSfM)
-- **Agisoft Metashape user manual: Professional edition** — Agisoft, 2019. [[site]](https://www.agisoft.com/)
-- **Pix4D: Photogrammetry software for drone mapping** — Pix4D SA. [[site]](https://www.pix4d.com/)
-- **DJI Terra** — DJI Enterprise. [[site]](https://enterprise.dji.com/dji-terra)
-
----
-
-## 7. Evaluation on Photogrammetric Data
-
-Recent studies evaluating DL / feed-forward SfM against photogrammetric standards:
-
-- **An evaluation of DUSt3R/MASt3R/VGGT 3D reconstruction on photogrammetric aerial blocks** — Wu et al., 2025. *Geo-spatial Information Science.* [[paper]](https://doi.org/10.1080/10095020.2025.2516879)
-- **Analysis of LightGlue matching for robust TIN-based UAV image mosaicking** — Kim, Ban, Kim, Kim, 2025. *Remote Sensing.* [[paper]](https://doi.org/10.3390/rs17223767)
-- **AerialMegaDepth: Learning aerial-ground reconstruction and view synthesis** — Vuong et al., 2025. *CVPR.* [[arXiv]](https://arxiv.org/abs/2504.13157) [[code]](https://github.com/kvuong2711/aerial-megadepth)
-- **Benchmarking the extraction of 3D geometry from UAV images with deep learning methods** — Nex et al., 2023. *ISPRS Archives.* [[paper]](https://doi.org/10.5194/isprs-archives-XLVIII-1-W3-2023-123-2023)
-
----
+- **Sky2Ground: A Benchmark for Site Modeling under Varying Altitude** — Wang et al. (2026). *CVPR*. [paper](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Sky2Ground_A_Benchmark_for_Site_Modeling_under_Varying_Altitude_CVPR_2026_paper.html) · [project](https://sky2ground2026.github.io/sky2ground/) · [code](https://github.com/zhyw86/Sky2Ground) · [data](https://huggingface.co/datasets/letsGoBlind/Sky2Ground)
 
 ## Citation
 
-If you find this collection useful, please cite the review paper (to be updated once published):
+Huang, Debao, and Rongjun Qin. “Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective.” *Geo-spatial Information Science*. In press.
 
 ```bibtex
-@unpublished{huang2026sfmreview,
-  title  = {Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction:
-            A Review from the Photogrammetric Perspective},
-  author = {Huang, Debao and Qin, Rongjun},
-  note   = {Manuscript in preparation},
-  year   = {2026}
+@article{huang2026sfmreview,
+  title   = {Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective},
+  author  = {Huang, Debao and Qin, Rongjun},
+  journal = {Geo-spatial Information Science},
+  note    = {In press}
 }
 ```
 
 ## Contributing
 
-Missing a paper, a broken link, or a wrong DOI? Open an issue or pull request.
+To report a broken link or suggest a correction, please open an issue or a pull request.
 
 ## License
 
-This list is released under a Creative Commons Attribution 4.0 (CC-BY-4.0) license. Papers and software linked herein are the property of their respective authors.
+This list is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The linked papers, datasets and software retain their respective licenses.
