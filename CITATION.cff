@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this collection, please cite the review by Debao Huang and Rongjun Qin.
+title: Awesome SfM Review
+authors:
+- given-names: Debao
+  family-names: Huang
+  orcid: https://orcid.org/0009-0001-4404-6444
+- given-names: Rongjun
+  family-names: Qin
+  orcid: https://orcid.org/0000-0002-5896-1379
+url: https://github.com/DebaoHuang/awesome-sfm-review
+preferred-citation:
+  type: article
+  title: 'Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective'
+  authors:
+  - given-names: Debao
+    family-names: Huang
+    orcid: https://orcid.org/0009-0001-4404-6444
+  - given-names: Rongjun
+    family-names: Qin
+    orcid: https://orcid.org/0000-0002-5896-1379
+  journal: Geo-spatial Information Science
+  doi: 10.1080/10095020.2026.2782226
+  url: https://doi.org/10.1080/10095020.2026.2782226
+  status: in-press

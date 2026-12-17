@@ -1,16 +1,53 @@
-# Awesome SfM Review
+<h1 align="center">Awesome SfM Review</h1>
 
-**Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective**
+<p align="center">
+  <strong>Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction:<br>A Review from the Photogrammetric Perspective</strong>
+</p>
 
-Debao Huang and Rongjun Qin · *Geo-spatial Information Science* · In press · [DOI 10.1080/10095020.2026.2782226](https://doi.org/10.1080/10095020.2026.2782226)
+<p align="center">
+  <a href="https://debaohuang.com/">Debao Huang</a> and <a href="https://u.osu.edu/qin.324/">Rongjun Qin</a><br>
+  <em>Geo-spatial Information Science</em> (in press) &nbsp;·&nbsp; <a href="https://doi.org/10.1080/10095020.2026.2782226">10.1080/10095020.2026.2782226</a>
+</p>
 
-The 228 references below follow the topics in the review. Each work is listed once. Links point to papers, project pages, implementations and datasets where available.
+<a name="citation"></a>
+<p align="center">
+  <strong>Cite this review</strong> &nbsp;·&nbsp; <a href="citation/sfm-review.bib?raw=1">BibTeX</a> &nbsp;·&nbsp; <a href="citation/sfm-review.ris?raw=1">RIS (EndNote and Zotero)</a>
+</p>
 
-[Foundations and surveys](#1-foundations-and-surveys) · [Classical SfM](#2-classical-sfm) · [Learning in classical SfM](#3-learning-in-classical-sfm) · [End-to-end and feed-forward SfM](#4-end-to-end-and-feed-forward-sfm) · [Benchmarks and evaluation](#5-benchmarks-and-evaluation) · [Photogrammetric practice](#6-photogrammetric-practice) · [Future research directions](#7-future-research-directions) · [Citation](#citation)
+<details>
+<summary>Copy the BibTeX entry</summary>
 
-**Quick links**
+```bibtex
+@article{huang2026sfmreview,
+  author  = {Huang, Debao and Qin, Rongjun},
+  title   = {{Structure-from-Motion from Classical Geometry to
+              Feed-Forward Reconstruction: A Review from the
+              Photogrammetric Perspective}},
+  journal = {Geo-spatial Information Science},
+  doi     = {10.1080/10095020.2026.2782226},
+  note    = {In press}
+}
+```
 
-[Open-source pipelines](#open-source-pipelines) · [Feed-forward models](#42-feed-forward-pointmap-regression) · [Photogrammetric datasets](#photogrammetric-and-uav-benchmarks) · [Computer vision datasets](#computer-vision-benchmarks)
+</details>
+
+![Figure 1. Annual publication counts and milestones in structure from motion from 1977 to March 2026.](assets/figure-1-sfm-history.png)
+
+*Figure 1. SfM publications and milestones. The Web of Science topic search for “structure-from-motion” includes applications and methods. The 2026 count covers January through March only.*
+
+## Contents
+
+The 228 references are grouped by section of the review.
+
+| Section | Topics and resources |
+| :--- | :--- |
+| [1. Foundations and surveys](#1-foundations-and-surveys) | [Geometry](#origins-and-geometric-foundations) · [Large-scale reconstruction](#large-scale-reconstruction) · [Surveys](#sfm-slam-and-reconstruction-surveys) |
+| [2. Classical SfM](#2-classical-sfm) | [Matching](#21-feature-detection-and-matching) · [Calibration](#22-camera-calibration) · [Bundle adjustment](#bundle-adjustment-and-optimization) · [Software](#open-source-pipelines) · [Georeferencing](#24-georeferencing) |
+| [3. Learning in classical SfM](#3-learning-in-classical-sfm) | [Features](#31-learned-feature-detection-and-matching) · [Pose estimation](#32-pose-estimation) · [Hybrid methods](#33-hybrid-sfm-and-learned-priors) |
+| [4. End-to-end and feed-forward SfM](#4-end-to-end-and-feed-forward-sfm) | [Differentiable SfM](#41-end-to-end-differentiable-sfm) · [DUSt3R](#421-the-dust3r-family) · [VGGT](#422-the-vggt-family-and-related-models) · [SLAM](#dynamic-scenes-and-slam) |
+| [5. Benchmarks and evaluation](#5-benchmarks-and-evaluation) | [Aerial and UAV datasets](#photogrammetric-and-uav-benchmarks) · [Computer vision datasets](#computer-vision-benchmarks) · [Accuracy](#accuracy-assessment-and-aerial-reconstruction) |
+| [6. Photogrammetric practice](#6-photogrammetric-practice) | [Cross-view matching](#feature-matching-across-viewpoints) · [Sensor integration](#applications-and-sensor-integration) |
+| [7. Future research directions](#7-future-research-directions) | [Uncertainty](#high-resolution-processing-and-uncertainty-quantification) · [Flight altitude](#evaluation-across-flight-altitudes) |
 
 ## 1. Foundations and surveys
 
@@ -45,7 +82,16 @@ The 228 references below follow the topics in the review. Each work is listed on
 - **Advances in Feed-Forward 3D Reconstruction and View Synthesis: A Survey** — Zhang et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2507.14501) · [arXiv](https://arxiv.org/abs/2507.14501) · [project](https://fnzhan.com/projects/Feed-Forward-3D) · [reading list](https://github.com/Inception3D/awesome-Feedforward-3D-and-NVS)
 - **Review of Feed-Forward 3D Reconstruction: From DUSt3R to VGGT** — Zhang et al. (2025). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2507.08448) · [arXiv](https://arxiv.org/abs/2507.08448)
 
+[↑ Contents](#contents)
+
 ## 2. Classical SfM
+
+<details>
+<summary>Figure 2. The classical SfM pipeline</summary>
+
+![Incremental and global SfM, from feature extraction and matching to bundle adjustment and georeferencing.](assets/figure-2-classical-sfm.png)
+
+</details>
 
 ### 2.1 Feature detection and matching
 
@@ -114,7 +160,7 @@ The 228 references below follow the topics in the review. Each work is listed on
 - **Robust Global Translations with 1DSfM** — Wilson & Snavely (2014). *ECCV*. [DOI](https://doi.org/10.1007/978-3-319-10578-9_5) · [project](https://www.cs.cornell.edu/projects/1dsfm/) · [code](https://github.com/wilsonkl/SfM_Init)
 - **Combining Two-View Constraints for Motion Estimation** — Govindu (2001). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2001.990963)
 - **Global Structure-from-Motion by Similarity Averaging** — Cui & Tan (2015). *ICCV*. [DOI](https://doi.org/10.1109/iccv.2015.105)
-- **GLOMAP** · Global Structure-from-Motion Revisited — Pan et al. (2024). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-73661-2_4) · [arXiv](https://arxiv.org/abs/2407.20219) · [project](https://lpanaf.github.io/eccv24_glomap/) · [current code](https://github.com/colmap/colmap) · [original code](https://github.com/colmap/glomap)
+- **GLOMAP** · Global Structure-from-Motion Revisited — Pan et al. (2024). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-73661-2_4) · [arXiv](https://arxiv.org/abs/2407.20219) · [project](https://lpanaf.github.io/eccv24_glomap/) · [current code](https://github.com/colmap/colmap) · [original code](https://github.com/colmap/glomap) — Development continues in COLMAP.
 - **Improving the Efficiency of Hierarchical Structure-and-Motion** — Gherardi et al. (2010). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2010.5539782)
 - **Structure-and-Motion Pipeline on a Hierarchical Cluster Tree** — Farenzena et al. (2009). *ICCV Workshops*. [DOI](https://doi.org/10.1109/iccvw.2009.5457435)
 - **Efficient Structure from Motion by Graph Optimization** — Havlena et al. (2010). *ECCV*. [DOI](https://doi.org/10.1007/978-3-642-15552-9_8)
@@ -134,7 +180,7 @@ The 228 references below follow the topics in the review. Each work is listed on
 
 #### Open-source pipelines
 
-Table 2 compares the six pipelines below. GLOMAP development has moved to COLMAP. The OpenSfM entry links to both the current repository and the one cited in the review.
+Table 2 compares these six pipelines. The OpenSfM entry links to both the current repository and the one cited in the paper.
 
 - **Meshroom** · AliceVision Meshroom: An Open-Source 3D Reconstruction Pipeline — Griwodz et al. (2021). *ACM MMSys*. [DOI](https://doi.org/10.1145/3458305.3478443) · [project](https://meshroom.org/) · [code](https://github.com/alicevision/Meshroom)
 - **COLMAP** · Structure-from-Motion Revisited — Schönberger & Frahm (2016). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2016.445) · [site](https://colmap.github.io/) · [code](https://github.com/colmap/colmap) · [data](https://colmap.github.io/datasets.html)
@@ -175,7 +221,16 @@ Table 2 compares the six pipelines below. GLOMAP development has moved to COLMAP
 - **UAV Photogrammetry Accuracy Assessment for Corridor Mapping Based on the Number and Distribution of Ground Control Points** — Ferrer-González et al. (2020). *Remote Sensing*. [DOI](https://doi.org/10.3390/rs12152447)
 - **PlanetScope** · An Evaluation of PlanetScope Images for 3D Reconstruction and Change Detection – Experimental Validations with Case Studies — Huang et al. (2022). *GIScience & Remote Sensing*. [DOI](https://doi.org/10.1080/15481603.2022.2060595) · [Ohio State article](https://engineering.osu.edu/news/2022/05/using-satellite-data-help-direct-response-natural-disasters)
 
+[↑ Contents](#contents)
+
 ## 3. Learning in classical SfM
+
+<details>
+<summary>Figure 3. Deep learning in SfM</summary>
+
+![Three approaches to learning in SfM. Learned modules, differentiable pipelines and feed-forward reconstruction.](assets/figure-3-deep-learning.png)
+
+</details>
 
 ### 3.1 Learned feature detection and matching
 
@@ -199,6 +254,13 @@ Table 2 compares the six pipelines below. GLOMAP development has moved to COLMAP
 - **OmniGlue: Generalizable Feature Matching with Foundation Model Guidance** — Jiang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.01878) · [project](https://hwjiang1510.github.io/OmniGlue) · [code](https://github.com/google-research/omniglue)
 
 #### Dense and semi-dense matching
+
+<details>
+<summary>Figure 4. Multi-view consistency in detector-free matching</summary>
+
+![Pairwise correspondences for the same point can fail to form a consistent feature track across images.](assets/figure-4-feature-tracks.png)
+
+</details>
 
 - **Neighbourhood Consensus Networks** — Rocco et al. (2018). *NeurIPS*. [paper](https://papers.nips.cc/paper_files/paper/2018/hash/8f7d807e1f53eff5f9efbe5cb81090fb-Abstract.html) · [project](https://www.di.ens.fr/willow/research/ncnet/) · [code](https://github.com/ignacio-rocco/ncnet)
 - **Efficient Neighbourhood Consensus Networks via Submanifold Sparse Convolutions** — Rocco et al. (2020). *ECCV*. [DOI](https://doi.org/10.1007/978-3-030-58545-7_35) · [code](https://github.com/ignacio-rocco/sparse-ncnet)
@@ -252,6 +314,8 @@ Table 2 compares the six pipelines below. GLOMAP development has moved to COLMAP
 - **Metric3D v2: A Versatile Monocular Geometric Foundation Model for Zero-Shot Metric Depth and Surface Normal Estimation** — Hu et al. (2024). *IEEE TPAMI*. [DOI](https://doi.org/10.1109/tpami.2024.3444912) · [project](https://jugghm.github.io/Metric3Dv2/) · [code](https://github.com/YvanYin/Metric3D) · [demo](https://huggingface.co/spaces/JUGGHM/Metric3D)
 - **DINOv2: Learning Robust Visual Features without Supervision** — Oquab et al. (2023). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2304.07193) · [arXiv](https://arxiv.org/abs/2304.07193) · [project](https://dinov2.metademolab.com) · [code](https://github.com/facebookresearch/dinov2)
 
+[↑ Contents](#contents)
+
 ## 4. End-to-end and feed-forward SfM
 
 ### 4.1 End-to-end differentiable SfM
@@ -265,13 +329,13 @@ Table 2 compares the six pipelines below. GLOMAP development has moved to COLMAP
 
 ### 4.2 Feed-forward pointmap regression
 
-For the numerical comparisons in the review, see the linked versions of VGGT (v1) and MapAnything (v3).
+Table 3 compares feed-forward methods. The numerical comparisons use VGGT v1 and MapAnything v3.
 
 #### 4.2.1 The DUSt3R family
 
 - **DUSt3R: Geometric 3D Vision Made Easy** — Wang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.01956) · [code](https://github.com/naver/dust3r) · [training data](https://github.com/naver/dust3r#datasets)
 - **MASt3R** · Grounding Image Matching in 3D with MASt3R — Leroy et al. (2024). *ECCV*. [DOI](https://doi.org/10.1007/978-3-031-73220-1_5) · [code](https://github.com/naver/mast3r) · [demo](https://huggingface.co/spaces/naver/MASt3R)
-- **MASt3R-SfM: A Fully-Integrated Solution for Unconstrained Structure-from-Motion** — Duisterhof et al. (2025). *3DV*. [DOI](https://doi.org/10.1109/3dv66043.2025.00008) · [arXiv](https://arxiv.org/abs/2409.19152) · [code](https://github.com/naver/mast3r)
+- **MASt3R-SfM: A Fully-Integrated Solution for Unconstrained Structure-from-Motion** — Duisterhof et al. (2025). *3DV*. [DOI](https://doi.org/10.1109/3dv66043.2025.00008) · [arXiv](https://arxiv.org/abs/2409.19152) · [code](https://github.com/naver/mast3r#mast3r-sfm)
 - **Light3R-SfM: Towards Feed-Forward Structure-from-Motion** — Elflein et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.01563) · [arXiv](https://arxiv.org/abs/2501.14914) · [project](https://selflein.github.io/Light3R/)
 - **Spann3R** · 3D Reconstruction with Spatial Memory — Wang & Agapito (2025a). *3DV*. [DOI](https://doi.org/10.1109/3dv66043.2025.00013) · [arXiv](https://arxiv.org/abs/2408.16061) · [project](https://hengyiwang.github.io/projects/spanner) · [code](https://github.com/HengyiWang/spann3r)
 - **MUSt3R: Multi-View Network for Stereo 3D Reconstruction** — Cabon et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.00106) · [arXiv](https://arxiv.org/abs/2503.01661) · [code](https://github.com/naver/must3r)
@@ -298,6 +362,8 @@ For the numerical comparisons in the review, see the linked versions of VGGT (v1
 - **MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors** — Murai et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.01556) · [arXiv](https://arxiv.org/abs/2412.12392) · [project](https://edexheim.github.io/mast3r-slam/) · [code](https://github.com/rmurai0610/MASt3R-SLAM)
 - **SLAM3R: Real-Time Dense Scene Reconstruction from Monocular RGB Videos** — Liu et al. (2025). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52734.2025.01552) · [arXiv](https://arxiv.org/abs/2412.09401) · [code](https://github.com/PKU-VCL-3DV/SLAM3R) · [I2P weights](https://huggingface.co/siyan824/slam3r_i2p) · [L2W weights](https://huggingface.co/siyan824/slam3r_l2w)
 
+[↑ Contents](#contents)
+
 ## 5. Benchmarks and evaluation
 
 ### Photogrammetric and UAV benchmarks
@@ -306,16 +372,16 @@ Table 4 covers aerial and UAV datasets. The two Dublin entries describe the orig
 
 - **UseGeo – A UAV-Based Multi-Sensor Dataset for Geospatial Research** — Nex et al. (2024). *ISPRS Open J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.ophoto.2024.100070) · [project](https://usegeo.fbk.eu/) · [data](https://usegeo.fbk.eu/data) · [data index](https://github.com/3DOM-FBK/UseGeo)
 - **ISPRS Multi-Platform** · ISPRS Benchmark for Multi-Platform Photogrammetry — Nex et al. (2015). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprsannals-ii-3-w4-135-2015) · [project](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/default.aspx) · [orientation data](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/download-data-io.aspx) · [dense matching data](https://www.isprs.org/resources/datasets/benchmarks/MultiPlatformPhoto/download-data-dim.aspx)
-- **ISPRS multi-platform** · Benchmarking High Density Image Matching for Oblique Airborne Imagery — Cavegn et al. (2014). *ISPRS Archives*. [DOI](https://doi.org/10.5194/isprsarchives-XL-3-45-2014) · [project](https://ifpwww.ifp.uni-stuttgart.de/ISPRS-EuroSDR/ImageMatching/default.aspx)
+- **ISPRS/EuroSDR** · Benchmarking High Density Image Matching for Oblique Airborne Imagery — Cavegn et al. (2014). *ISPRS Archives*. [DOI](https://doi.org/10.5194/isprsarchives-XL-3-45-2014) · [project](https://ifpwww.ifp.uni-stuttgart.de/ISPRS-EuroSDR/ImageMatching/default.aspx)
 - **ISPRS Vaihingen** · The ISPRS Benchmark on Urban Object Classification and 3D Building Reconstruction — Rottensteiner et al. (2012). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprsannals-I-3-293-2012) · [project](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/default.aspx) · [data](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/detection-and-reconstruction.aspx)
 - **Dublin aerial survey** · 2015 Aerial Laser and Photogrammetry Survey of Dublin City Collection Record — Laefer et al. (2017). *New York University*. [DOI](https://doi.org/10.17609/N8MQ0N) · [survey data](https://ultraviolet.library.nyu.edu/records/aqjnq-6c976)
-- **DublinCity: Annotated LiDAR Point Cloud and Its Applications** — Zolanvari et al. (2019). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.1909.03613) · [arXiv](https://arxiv.org/abs/1909.03613) · [archived dataset description](https://web.archive.org/web/20260512095307/https://v-sense.scss.tcd.ie/dublincity/) — The NYU survey provides the raw point cloud. The archive describes the labels, but the labelled files may be unavailable.
-- **GauU-Scene: A Scene Reconstruction Benchmark on Large Scale 3D Reconstruction Dataset Using Gaussian Splatting** — Xiong et al. (2024). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2401.14032) · [arXiv](https://arxiv.org/abs/2401.14032) · [data access](https://saliteta.github.io/CUHKSZ_SMBU/) · [alignment code](https://github.com/saliteta/lidar_SfM_alignment) — See the project page for access instructions.
+- **DublinCity: Annotated LiDAR Point Cloud and Its Applications** — Zolanvari et al. (2019). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.1909.03613) · [arXiv](https://arxiv.org/abs/1909.03613) · [archived dataset description](https://web.archive.org/web/20260512095307/https://v-sense.scss.tcd.ie/dublincity/) — The NYU survey provides the raw point cloud. The archived page describes the annotations.
+- **GauU-Scene: A Scene Reconstruction Benchmark on Large Scale 3D Reconstruction Dataset Using Gaussian Splatting** — Xiong et al. (2024). *arXiv*. [DOI](https://doi.org/10.48550/arXiv.2401.14032) · [arXiv](https://arxiv.org/abs/2401.14032) · [data access](https://saliteta.github.io/CUHKSZ_SMBU/) · [alignment code](https://github.com/saliteta/lidar_SfM_alignment)
 - **UAVScenes: A Multi-Modal Dataset for UAVs** — Wang et al. (2025). *ICCV*. [DOI](https://doi.org/10.1109/iccv51701.2025.02688) · [arXiv](https://arxiv.org/abs/2507.22412) · [code](https://github.com/sijieaaa/UAVScenes) · [data subset](https://huggingface.co/datasets/sijieaaa/UAVScenes) · [all downloads](https://github.com/sijieaaa/UAVScenes#download)
 
 ### Computer vision benchmarks
 
-Table 5 compares the following benchmarks. For 7-Scenes, see [scene coordinates and correspondence filtering](#scene-coordinates-and-correspondence-filtering).
+Table 5 compares the benchmarks below. [7-Scenes](#scene-coordinates-and-correspondence-filtering) appears with the camera relocalization papers in Section 3.2.
 
 - **CO3D / CO3Dv2** · Common Objects in 3D: Large-Scale Learning and Evaluation of Real-Life 3D Category Reconstruction — Reizenstein et al. (2021). *ICCV*. [DOI](https://doi.org/10.1109/iccv48922.2021.01072) · [tools](https://github.com/facebookresearch/co3d) · [data](https://github.com/facebookresearch/co3d#download-the-dataset)
 - **ScanNet: Richly-Annotated 3D Reconstructions of Indoor Scenes** — Dai et al. (2017). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2017.261) · [code](https://github.com/ScanNet/ScanNet) · [data](http://www.scan-net.org/)
@@ -343,6 +409,8 @@ Table 5 compares the following benchmarks. For 7-Scenes, see [scene coordinates 
 - **Assessing the Reconstruction Potential of 3D Vision Foundation Models for Oblique Photogrammetry** — Wang et al. (2026). *ISPRS Annals*. [DOI](https://doi.org/10.5194/isprs-annals-XI-2-2026-821-2026)
 - **Multi-Sensor Verification of Rapid UAV Bridge Reconstruction: Onboard RTK and Laser Ranging Expose a Depth-Scale Bias Hidden by Image Consistency** — Chen et al. (2026). *Sensors*. [DOI](https://doi.org/10.3390/s26237558) · [code and results](https://github.com/AYYCIAL/bridgerecon) · [data statement](https://github.com/AYYCIAL/bridgerecon#data-availability) — The original UAV images require permission.
 
+[↑ Contents](#contents)
+
 ## 6. Photogrammetric practice
 
 ### Feature matching across viewpoints
@@ -357,6 +425,8 @@ Table 5 compares the following benchmarks. For 7-Scenes, see [scene coordinates 
 - **Real-Time Visual–Inertial Indoor 3D Reconstruction with Inertial Token Injection and Topology-Guided Elastic Correction for Artifact Suppression** — Zhao et al. (2026). *Geo-spatial Information Science*. [DOI](https://doi.org/10.1080/10095020.2026.2740400)
 - **MASt3R-Fusion: Integrating Feed-Forward Visual Model with IMU, GNSS for High-Functionality SLAM** — Zhou et al. (2026). *ISPRS J. Photogramm. Remote Sens.* [DOI](https://doi.org/10.1016/j.isprsjprs.2026.06.022) · [code](https://github.com/GREAT-WHU/MASt3R-Fusion) · [Wuhan data](https://github.com/GREAT-WHU/MASt3R-Fusion#run-on-wuhan-dataset-v--i--g)
 
+[↑ Contents](#contents)
+
 ## 7. Future research directions
 
 ### High-resolution processing and uncertainty quantification
@@ -370,23 +440,11 @@ Table 5 compares the following benchmarks. For 7-Scenes, see [scene coordinates 
 
 - **Sky2Ground: A Benchmark for Site Modeling under Varying Altitude** — Wang et al. (2026). *CVPR*. [paper](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Sky2Ground_A_Benchmark_for_Site_Modeling_under_Varying_Altitude_CVPR_2026_paper.html) · [project](https://sky2ground2026.github.io/sky2ground/) · [code](https://github.com/zhyw86/Sky2Ground) · [data](https://huggingface.co/datasets/letsGoBlind/Sky2Ground)
 
-## Citation
-
-Huang, Debao, and Rongjun Qin. “Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective.” *Geo-spatial Information Science*. In press. [https://doi.org/10.1080/10095020.2026.2782226](https://doi.org/10.1080/10095020.2026.2782226).
-
-```bibtex
-@article{huang2026sfmreview,
-  title   = {Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective},
-  author  = {Huang, Debao and Qin, Rongjun},
-  journal = {Geo-spatial Information Science},
-  doi     = {10.1080/10095020.2026.2782226},
-  note    = {In press}
-}
-```
+[↑ Contents](#contents) · [Cite this review](#citation)
 
 ## Contributing
 
-To report a broken link or suggest a correction, please open an issue or a pull request.
+To report a broken link or suggest a correction, [open an issue](https://github.com/DebaoHuang/awesome-sfm-review/issues/new) with the paper title and the relevant link.
 
 ## License
 
