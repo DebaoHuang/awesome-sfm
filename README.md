@@ -1,4 +1,4 @@
-<h1 align="center">Awesome SfM Review</h1>
+<h1 align="center">Awesome SfM</h1>
 
 <p align="center">
   <strong>Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction:<br>A Review from the Photogrammetric Perspective</strong>
@@ -37,7 +37,7 @@
 
 ## Contents
 
-The 228 references are grouped by section of the review.
+The 228 references are grouped by section of the review. [Suggest a paper](#contributing).
 
 | Section | Topics and resources |
 | :--- | :--- |
@@ -85,13 +85,6 @@ The 228 references are grouped by section of the review.
 [↑ Contents](#contents)
 
 ## 2. Classical SfM
-
-<details>
-<summary>Figure 2. The classical SfM pipeline</summary>
-
-![Incremental and global SfM, from feature extraction and matching to bundle adjustment and georeferencing.](assets/figure-2-classical-sfm.png)
-
-</details>
 
 ### 2.1 Feature detection and matching
 
@@ -225,13 +218,6 @@ Table 2 compares these six pipelines. The OpenSfM entry links to both the curren
 
 ## 3. Learning in classical SfM
 
-<details>
-<summary>Figure 3. Deep learning in SfM</summary>
-
-![Three approaches to learning in SfM. Learned modules, differentiable pipelines and feed-forward reconstruction.](assets/figure-3-deep-learning.png)
-
-</details>
-
 ### 3.1 Learned feature detection and matching
 
 - **TILDE: A Temporally Invariant Learned Detector** — Verdie et al. (2015). *CVPR*. [DOI](https://doi.org/10.1109/cvpr.2015.7299165) · [project](https://www.epfl.ch/labs/cvlab/research/descriptors-and-keypoints/research-tilde/) · [code](https://github.com/vcg-uvic/TILDE)
@@ -254,13 +240,6 @@ Table 2 compares these six pipelines. The OpenSfM entry links to both the curren
 - **OmniGlue: Generalizable Feature Matching with Foundation Model Guidance** — Jiang et al. (2024). *CVPR*. [DOI](https://doi.org/10.1109/cvpr52733.2024.01878) · [project](https://hwjiang1510.github.io/OmniGlue) · [code](https://github.com/google-research/omniglue)
 
 #### Dense and semi-dense matching
-
-<details>
-<summary>Figure 4. Multi-view consistency in detector-free matching</summary>
-
-![Pairwise correspondences for the same point can fail to form a consistent feature track across images.](assets/figure-4-feature-tracks.png)
-
-</details>
 
 - **Neighbourhood Consensus Networks** — Rocco et al. (2018). *NeurIPS*. [paper](https://papers.nips.cc/paper_files/paper/2018/hash/8f7d807e1f53eff5f9efbe5cb81090fb-Abstract.html) · [project](https://www.di.ens.fr/willow/research/ncnet/) · [code](https://github.com/ignacio-rocco/ncnet)
 - **Efficient Neighbourhood Consensus Networks via Submanifold Sparse Convolutions** — Rocco et al. (2020). *ECCV*. [DOI](https://doi.org/10.1007/978-3-030-58545-7_35) · [code](https://github.com/ignacio-rocco/sparse-ncnet)
@@ -329,7 +308,7 @@ Table 2 compares these six pipelines. The OpenSfM entry links to both the curren
 
 ### 4.2 Feed-forward pointmap regression
 
-Table 3 compares feed-forward methods. The numerical comparisons use VGGT v1 and MapAnything v3.
+Table 3 compares feed-forward methods. The review uses the results reported in VGGT v1 and MapAnything v3.
 
 #### 4.2.1 The DUSt3R family
 
@@ -444,7 +423,9 @@ Table 5 compares the benchmarks below. [7-Scenes](#scene-coordinates-and-corresp
 
 ## Contributing
 
-To report a broken link or suggest a correction, [open an issue](https://github.com/DebaoHuang/awesome-sfm-review/issues/new) with the paper title and the relevant link.
+We welcome paper suggestions from the SfM community, including your own work. [Suggest a paper](https://github.com/DebaoHuang/awesome-sfm/issues/new?template=paper.yml) with a DOI or preprint link and a sentence about its contribution. If you have a project page, code or data, please include those links too.
+
+We review suggestions for future updates to this list. You can also [report a broken link or a citation error](https://github.com/DebaoHuang/awesome-sfm/issues/new?template=correction.yml).
 
 ## License
 

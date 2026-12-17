@@ -1,0 +1,17 @@
+name: Report a broken link or correction
+description: Help us correct a citation or update a resource.
+title: "[Correction] "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Paper title or link to the entry
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What needs correcting?
+      description: If you know the replacement link or correct citation, please include it here.
+    validations:
+      required: true

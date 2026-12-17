@@ -1,0 +1,27 @@
+name: Suggest a paper
+description: Recommend a paper on structure from motion or its applications.
+title: "[Paper] "
+body:
+  - type: markdown
+    attributes:
+      value: Please put the paper title in the issue title. We welcome your own work and recommendations from others.
+  - type: input
+    id: paper
+    attributes:
+      label: DOI or paper link
+      description: A journal, proceedings or preprint link is fine.
+      placeholder: https://doi.org/...
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: What does the paper contribute to SfM?
+      description: One or two sentences are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Project page, code or data
+      description: Please include any public links you have.
