@@ -37,30 +37,7 @@
 
 [![Annual SfM publication counts and milestones from 1977 to March 2026.](assets/figure-1-sfm-history.png)](assets/figure-1-sfm-history.png?raw=1)
 
-*Figure 1. SfM publications and milestones, 1977–March 2026.* [Full size](assets/figure-1-sfm-history.png?raw=1)
-
-<details>
-<summary>Explore 13 SfM milestones</summary>
-
-| Year | Milestone |
-| :--- | :--- |
-| 1979 | [Structure-from-motion theorem](#sfm-theorem) · Ullman |
-| 1981 | [RANSAC](#ransac) · Fischler & Bolles |
-| 1981 | [Essential matrix](#essential-matrix) · Longuet-Higgins |
-| 1992 | [Factorization method](#factorization) · Tomasi & Kanade |
-| 1992 | Fundamental matrix · Faugeras and Hartley |
-| 1999 | [SIFT](#sift) · Lowe |
-| 1999 | [Bundle adjustment synthesis](#ba-synthesis) · Triggs et al. (workshop) |
-| 2006 | [Photo Tourism](#photo-tourism) · Large-scale SfM |
-| 2016 | [COLMAP](#colmap) · Incremental SfM |
-| 2018 | [SuperPoint](#superpoint) · Learned features |
-| 2020 | [SuperGlue](#superglue) · Learned matching |
-| 2024 | [DUSt3R](#dust3r) · Pointmap regression |
-| 2025 | [VGGT](#vggt) · Feed-forward 3D reconstruction |
-
-The Web of Science topic search for “structure-from-motion” covers both methods and applications. The 2026 count includes January through March only.
-
-</details>
+*Figure 1. SfM publications and milestones. The Web of Science topic search for “structure-from-motion” includes methods and applications. The 2026 count covers January through March only.* [Full size](assets/figure-1-sfm-history.png?raw=1)
 
 ## Contents
 
@@ -97,16 +74,16 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 - **The Interpretation of Visual Motion**<br>
   Ullman (1977). *MIT, PhD thesis* · [Thesis](https://dspace.mit.edu/entities/publication/21e61f8c-f787-4e96-b17f-100b5ba3bfb5)
 
-- <a name="sfm-theorem"></a>**The Interpretation of Structure from Motion**<br>
+- **The Interpretation of Structure from Motion**<br>
   Ullman (1979). *Proceedings of the Royal Society B* · [DOI](https://doi.org/10.1098/rspb.1979.0006)
 
 - **Structure from Motion: Origins and Originality**<br>
   Granshaw (2018). *The Photogrammetric Record* · [DOI](https://doi.org/10.1111/phor.12237)
 
-- <a name="essential-matrix"></a>**A Computer Algorithm for Reconstructing a Scene from Two Projections**<br>
+- **A Computer Algorithm for Reconstructing a Scene from Two Projections**<br>
   Longuet-Higgins (1981). *Nature* · [DOI](https://doi.org/10.1038/293133a0)
 
-- <a name="factorization"></a>**Shape and Motion from Image Streams under Orthography: A Factorization Method**<br>
+- **Shape and Motion from Image Streams under Orthography: A Factorization Method**<br>
   Tomasi & Kanade (1992). *IJCV* · [DOI](https://doi.org/10.1007/bf00129684)
 
 - **In Defense of the Eight-Point Algorithm**<br>
@@ -115,12 +92,12 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 - **Multiple View Geometry in Computer Vision**<br>
   Hartley & Zisserman (2003). *Cambridge University Press* · [DOI](https://doi.org/10.1017/cbo9780511811685) · [Project](https://www.robots.ox.ac.uk/~vgg/hzbook/index.html)
 
-- <a name="ba-synthesis"></a>**Bundle Adjustment—a Modern Synthesis**<br>
+- **Bundle Adjustment—a Modern Synthesis**<br>
   Triggs et al. (2000). *Vision Algorithms* · [DOI](https://doi.org/10.1007/3-540-44480-7_21)
 
 ### Large-scale reconstruction
 
-- <a name="photo-tourism"></a>**Photo Tourism: Exploring Photo Collections in 3D**<br>
+- **Photo Tourism: Exploring Photo Collections in 3D**<br>
   Snavely et al. (2006). *SIGGRAPH* · [DOI](https://doi.org/10.1145/1179352.1141964) · [Project](https://phototour.cs.washington.edu/) · [Data](https://phototour.cs.washington.edu/datasets/)
 
 - **Bundler** · Modeling the World from Internet Photo Collections<br>
@@ -172,7 +149,7 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 - **Harris** · A Combined Corner and Edge Detector<br>
   Harris & Stephens (1988). *Alvey Vision Conference* · [DOI](https://doi.org/10.5244/C.2.23)
 
-- <a name="sift"></a>**SIFT** · Object Recognition from Local Scale-Invariant Features<br>
+- **SIFT** · Object Recognition from Local Scale-Invariant Features<br>
   Lowe (1999). *ICCV* · [DOI](https://doi.org/10.1109/iccv.1999.790410) · [Project](https://www.cs.ubc.ca/~lowe/keypoints/)
 
 - **SIFT** · Distinctive Image Features from Scale-Invariant Keypoints<br>
@@ -278,7 +255,7 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 - **An Efficient Solution to the Five-Point Relative Pose Problem**<br>
   Nistér (2004). *IEEE TPAMI* · [DOI](https://doi.org/10.1109/tpami.2004.17)
 
-- <a name="ransac"></a>**RANSAC** · Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography<br>
+- **RANSAC** · Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography<br>
   Fischler & Bolles (1981). *Communications of the ACM* · [DOI](https://doi.org/10.1145/358669.358692)
 
 - **Complete Solution Classification for the Perspective-Three-Point Problem**<br>
@@ -374,7 +351,7 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 - **AliceVision Meshroom**: An Open-Source 3D Reconstruction Pipeline<br>
   Griwodz et al. (2021). *ACM MMSys* · [Project](https://meshroom.org/) · [Code](https://github.com/alicevision/Meshroom) · [DOI](https://doi.org/10.1145/3458305.3478443)
 
-- <a name="colmap"></a>**COLMAP**: Structure-from-Motion Revisited<br>
+- **COLMAP**: Structure-from-Motion Revisited<br>
   Schönberger & Frahm (2016). *CVPR* · [Project](https://colmap.github.io/) · [Code](https://github.com/colmap/colmap) · [Data](https://colmap.github.io/datasets.html) · [DOI](https://doi.org/10.1109/cvpr.2016.445)
 
 - **OpenMVG**: Open Multiple View Geometry<br>
@@ -453,7 +430,7 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 - **LIFT: Learned Invariant Feature Transform**<br>
   Yi et al. (2016). *ECCV* · [DOI](https://doi.org/10.1007/978-3-319-46466-4_28) · [Code](https://github.com/cvlab-epfl/LIFT)
 
-- <a name="superpoint"></a>**SuperPoint: Self-Supervised Interest Point Detection and Description**<br>
+- **SuperPoint: Self-Supervised Interest Point Detection and Description**<br>
   DeTone et al. (2018). *CVPR Workshops* · [DOI](https://doi.org/10.1109/cvprw.2018.00060) · [Code](https://github.com/magicleap/SuperPointPretrainedNetwork)
 
 - **LF-Net: Learning Local Features from Images**<br>
@@ -493,7 +470,7 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 
 #### Matching with sparse features
 
-- <a name="superglue"></a>**SuperGlue: Learning Feature Matching with Graph Neural Networks**<br>
+- **SuperGlue: Learning Feature Matching with Graph Neural Networks**<br>
   Sarlin et al. (2020). *CVPR* · [DOI](https://doi.org/10.1109/cvpr42600.2020.00499) · [Project](https://psarlin.com/superglue) · [Code](https://github.com/magicleap/SuperGluePretrainedNetwork)
 
 - **LightGlue: Local Feature Matching at Light Speed**<br>
@@ -669,7 +646,7 @@ The Web of Science topic search for “structure-from-motion” covers both meth
 
 #### 4.2.2 The VGGT family and related models
 
-- <a name="vggt"></a>**VGGT: Visual Geometry Grounded Transformer**<br>
+- **VGGT: Visual Geometry Grounded Transformer**<br>
   Wang et al. (2025). *arXiv* · [DOI](https://doi.org/10.48550/arXiv.2503.11651) · [arXiv v1](https://arxiv.org/abs/2503.11651v1) · [Project](https://vgg-t.github.io/) · [Code](https://github.com/facebookresearch/vggt) · [Models](https://huggingface.co/facebook/VGGT-1B)
 
 - **VGGT-Ω**<br>
