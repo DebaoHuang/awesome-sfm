@@ -2,7 +2,7 @@
 
 **Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective**
 
-Debao Huang and Rongjun Qin · Accepted for publication in *Geo-spatial Information Science*.
+Debao Huang and Rongjun Qin · *Geo-spatial Information Science* · In press · [DOI 10.1080/10095020.2026.2782226](https://doi.org/10.1080/10095020.2026.2782226)
 
 The 228 references below follow the topics in the review. Each work is listed once. Links point to papers, project pages, implementations and datasets where available.
 
@@ -372,13 +372,14 @@ Table 5 compares the following benchmarks. For 7-Scenes, see [scene coordinates 
 
 ## Citation
 
-Huang, Debao, and Rongjun Qin. “Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective.” *Geo-spatial Information Science*. In press.
+Huang, Debao, and Rongjun Qin. “Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective.” *Geo-spatial Information Science*. In press. [https://doi.org/10.1080/10095020.2026.2782226](https://doi.org/10.1080/10095020.2026.2782226).
 
 ```bibtex
 @article{huang2026sfmreview,
   title   = {Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction: A Review from the Photogrammetric Perspective},
   author  = {Huang, Debao and Qin, Rongjun},
   journal = {Geo-spatial Information Science},
+  doi     = {10.1080/10095020.2026.2782226},
   note    = {In press}
 }
 ```
