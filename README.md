@@ -1,10 +1,7 @@
 <h1 align="center">Awesome SfM</h1>
 
 <p align="center">
-  Browse <a href="#contents">papers</a>, <a href="#open-source-pipelines">software</a> and <a href="#5-benchmarks-and-evaluation">datasets</a> for structure from motion (SfM).
-</p>
-
-<p align="center">
+  <em>Review article</em><br>
   <strong>Structure-from-Motion from Classical Geometry to Feed-Forward Reconstruction:<br>A Review from the Photogrammetric Perspective</strong>
 </p>
 
@@ -34,6 +31,10 @@
 ```
 
 </details>
+
+<p align="center">
+  Browse <a href="#contents">papers</a>, <a href="#open-source-pipelines">software</a> and <a href="#5-benchmarks-and-evaluation">datasets</a> for structure from motion (SfM).
+</p>
 
 [![Annual SfM publication counts and milestones from 1977 to March 2026.](assets/figure-1-sfm-history.png)](assets/figure-1-sfm-history.png?raw=1)
 
